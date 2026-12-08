@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUp, Mail } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
+import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { ProfileContacts } from "@/types";
 
 export interface FooterProps {
@@ -76,6 +77,12 @@ export function Footer({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <CopyEmailButton
+              email={contacts.email}
+              tone="light"
+              label={contacts.email}
+              className="text-xs sm:text-sm"
+            />
             {socialLinks.map((item) => (
               <a
                 key={item.label}

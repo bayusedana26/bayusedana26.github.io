@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  m,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Briefcase, ExternalLink, GraduationCap } from "lucide-react";
 import { InstitutionalLogo } from "@/components/ui/InstitutionalLogo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,6 +19,124 @@ export interface ExperienceProps {
   experiences: ExperienceItem[];
   education: Education[];
   certifications: Certification[];
+}
+
+function TimelineEntry({
+  item,
+  index,
+}: {
+  item: ExperienceItem;
+  index: number;
+}) {
+  const entryRef = useRef<HTMLLIElement>(null);
+  const isInFocus = useInView(entryRef, { margin: "-35% 0px -35% 0px" });
+  const isTrainer = item.id.includes("trainer");
+
+  return (
+    <li ref={entryRef} className="relative">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute -left-[31px] sm:-left-[39px] top-2.5 w-3.5 h-3.5 rounded-full border-2 border-brand-royal transition-all duration-300",
+          isInFocus || item.current
+            ? "bg-brand-royal"
+            : "bg-white",
+          isInFocus && "scale-110 ring-4 ring-brand-royal/20"
+        )}
+      />
+
+      <Reveal delay={index * 0.04}>
+        <article
+          className={cn(
+            "rounded-xl bg-brand-paper border p-6 sm:p-8 space-y-5 transition-colors duration-300",
+            isInFocus ? "border-brand-royal/40" : "border-slate-200"
+          )}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <div className="flex items-start gap-4">
+              {item.logo ? (
+                <InstitutionalLogo
+                  src={item.logo.src}
+                  alt={item.organization}
+                  width={item.logo.width}
+                  height={item.logo.height}
+                  className="w-12 h-12 p-1.5"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-brand-royal shrink-0"
+                >
+                  {isTrainer ? (
+                    <GraduationCap className="w-5 h-5" />
+                  ) : (
+                    <Briefcase className="w-5 h-5" />
+                  )}
+                </div>
+              )}
+
+              <div className="min-w-0">
+                <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-brand-navy leading-snug">
+                  {item.role}
+                </h3>
+                <p className="text-sm sm:text-[15px] font-medium text-brand-royal mt-0.5">
+                  {item.organization}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap sm:flex-col sm:items-end gap-2 shrink-0 text-xs">
+              <span className="font-display font-semibold text-brand-navy whitespace-nowrap">
+                {item.start} - {item.end}
+              </span>
+              <span className="rounded border border-slate-300 bg-white px-2.5 py-0.5 font-medium text-slate-700">
+                {item.employmentType}
+              </span>
+            </div>
+          </div>
+
+          <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+            {item.summary}
+          </p>
+
+          <ul className="space-y-2 text-sm text-slate-600 leading-relaxed list-disc pl-5 marker:text-brand-royal">
+            {item.responsibilities.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+
+          {item.achievements.length > 0 && (
+            <div className="pt-4 border-t border-slate-200 space-y-2">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-brand-navy">
+                Highlights
+              </p>
+              <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-brand-navy">
+                {item.achievements.map((achievement) => (
+                  <li key={achievement}>{achievement}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {item.tags.length > 0 && (
+            <ul
+              aria-label="Relevant skills and tools"
+              className="flex flex-wrap gap-2 pt-1"
+            >
+              {item.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      </Reveal>
+    </li>
+  );
 }
 
 export function Experience({
@@ -63,107 +187,9 @@ export function Experience({
             />
 
             <ol className="space-y-10 sm:space-y-12">
-              {experiences.map((item, index) => {
-                const isTrainer = item.id.includes("trainer");
-
-                return (
-                  <li key={item.id} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "absolute -left-[31px] sm:-left-[39px] top-2.5 w-3.5 h-3.5 rounded-full border-2 border-brand-royal",
-                        item.current ? "bg-brand-royal" : "bg-white"
-                      )}
-                    />
-
-                    <Reveal delay={index * 0.04}>
-                      <article className="rounded-xl bg-brand-paper border border-slate-200 p-6 sm:p-8 space-y-5">
-                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                          <div className="flex items-start gap-4">
-                            {item.logo ? (
-                              <InstitutionalLogo
-                                src={item.logo.src}
-                                alt={item.organization}
-                                width={item.logo.width}
-                                height={item.logo.height}
-                                className="w-12 h-12 p-1.5"
-                              />
-                            ) : (
-                              <div
-                                aria-hidden="true"
-                                className="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-brand-royal shrink-0"
-                              >
-                                {isTrainer ? (
-                                  <GraduationCap className="w-5 h-5" />
-                                ) : (
-                                  <Briefcase className="w-5 h-5" />
-                                )}
-                              </div>
-                            )}
-
-                            <div className="min-w-0">
-                              <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-brand-navy leading-snug">
-                                {item.role}
-                              </h3>
-                              <p className="text-sm sm:text-[15px] font-medium text-brand-royal mt-0.5">
-                                {item.organization}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-wrap sm:flex-col sm:items-end gap-2 shrink-0 text-xs">
-                            <span className="font-display font-semibold text-brand-navy whitespace-nowrap">
-                              {item.start} - {item.end}
-                            </span>
-                            <span className="rounded border border-slate-300 bg-white px-2.5 py-0.5 font-medium text-slate-700">
-                              {item.employmentType}
-                            </span>
-                          </div>
-                        </div>
-
-                        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                          {item.summary}
-                        </p>
-
-                        <ul className="space-y-2 text-sm text-slate-600 leading-relaxed list-disc pl-5 marker:text-brand-royal">
-                          {item.responsibilities.map((point) => (
-                            <li key={point}>{point}</li>
-                          ))}
-                        </ul>
-
-                        {item.achievements.length > 0 && (
-                          <div className="pt-4 border-t border-slate-200 space-y-2">
-                            <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-brand-navy">
-                              Highlights
-                            </p>
-                            <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-brand-navy">
-                              {item.achievements.map((achievement) => (
-                                <li key={achievement}>{achievement}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {item.tags.length > 0 && (
-                          <ul
-                            aria-label="Relevant skills and tools"
-                            className="flex flex-wrap gap-2 pt-1"
-                          >
-                            {item.tags.map((tag) => (
-                              <li
-                                key={tag}
-                                className="rounded border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
-                              >
-                                {tag}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </article>
-                    </Reveal>
-                  </li>
-                );
-              })}
+              {experiences.map((item, index) => (
+                <TimelineEntry key={item.id} item={item} index={index} />
+              ))}
             </ol>
           </div>
         </div>

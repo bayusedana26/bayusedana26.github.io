@@ -2,6 +2,7 @@ import React from "react";
 import { Mail } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Button } from "@/components/ui/Button";
+import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProfileContacts } from "@/types";
 
@@ -71,6 +72,12 @@ export function Contact({ contacts }: ContactProps) {
               <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Email Me ({contacts.email})</span>
             </Button>
+
+            <CopyEmailButton
+              email={contacts.email}
+              tone="dark"
+              className="w-full sm:w-auto"
+            />
           </div>
         </Reveal>
 

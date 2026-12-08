@@ -244,7 +244,7 @@ async function run() {
     });
   }
 
-  // Open Graph card (1200x630): portrait placed on the right over Deep Navy canvas.
+  // Open Graph card (1200x630): Deep Navy editorial typography on the left, portrait on the right.
   const ogDest = path.join(ROOT, "public/images/og/bayu-sedana-og.jpg");
   await ensureDir(ogDest);
   const portraitBuffer = await sharp(path.join(ROOT, "public/assets/images/Bayu_CV.png"))
@@ -253,18 +253,27 @@ async function run() {
     .toBuffer({ resolveWithObject: true });
 
   const portraitWidth = portraitBuffer.info.width;
-  const leftPad = Math.max(0, 1200 - portraitWidth);
+  const leftWidth = Math.max(0, 1200 - portraitWidth);
 
-  const ogInfo = await sharp(portraitBuffer.data)
-    .flatten({ background: { r: 7, g: 29, b: 73 } })
-    .extend({
-      top: 0,
-      bottom: 0,
-      left: leftPad,
-      right: 0,
-      background: { r: 7, g: 29, b: 73, alpha: 1 },
-    })
-    .jpeg({ quality: 86, mozjpeg: true })
+  const ogSvg = Buffer.from(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+      <rect width="1200" height="630" fill="#071D49" />
+      <rect x="${leftWidth - 4}" y="0" width="4" height="630" fill="#16A5F5" />
+      <rect x="72" y="72" width="46" height="46" rx="8" fill="#FFFFFF" />
+      <text x="95" y="103" text-anchor="middle" fill="#071D49" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700">BS</text>
+      <text x="136" y="102" fill="#94A3B8" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="2">BAYUSEDANA26.GITHUB.IO</text>
+      <text x="72" y="254" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2">BAYU</text>
+      <text x="72" y="346" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2">SEDANA</text>
+      <text x="72" y="410" fill="#CBD5E1" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="500">Software Engineer · Product Thinker · AI Specialist</text>
+      <rect x="72" y="476" width="56" height="4" rx="2" fill="#16A5F5" />
+      <text x="144" y="485" fill="#16A5F5" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">WORK SMART WITH AI.</text>
+      <text x="72" y="554" fill="#94A3B8" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="400">Building digital solutions &amp; practical AI applications · Indonesia</text>
+    </svg>
+  `);
+
+  const ogInfo = await sharp(ogSvg)
+    .composite([{ input: portraitBuffer.data, left: leftWidth, top: 0 }])
+    .jpeg({ quality: 88, mozjpeg: true })
     .toFile(ogDest);
 
   results.push({

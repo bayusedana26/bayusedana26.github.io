@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { getProfile } from "@/lib/content";
 
 const inter = Inter({
@@ -120,17 +121,18 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Navbar />
         <MotionProvider>
+          <Navbar />
           <main id="main-content" className="flex-1">
             {children}
           </main>
+          <Footer
+            name={profile.name}
+            title={profile.title}
+            contacts={profile.contacts}
+          />
+          <BackToTop />
         </MotionProvider>
-        <Footer
-          name={profile.name}
-          title={profile.title}
-          contacts={profile.contacts}
-        />
       </body>
     </html>
   );

@@ -22,7 +22,8 @@ export function Hero({ profile }: HeroProps) {
     offset: ["start start", "end start"],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 54]);
+  const frameY = useTransform(scrollYProgress, [0, 1], [0, 20]);
   const [firstName, ...restName] = profile.name.split(" ");
   const lastName = restName.join(" ");
 
@@ -62,23 +63,36 @@ export function Hero({ profile }: HeroProps) {
             className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 w-full"
           >
             <div className="relative mx-auto max-w-[360px] sm:max-w-[400px] lg:max-w-none lg:ml-auto lg:pr-4 lg:pb-4">
-              <div
+              <m.div
                 aria-hidden="true"
+                initial={{ opacity: 0, x: -10, y: -10 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.85, ease: EASE, delay: 0.24 }}
+                style={prefersReducedMotion ? undefined : { y: frameY }}
                 className="hidden sm:block absolute top-4 left-4 right-0 bottom-0 rounded-xl bg-brand-navy"
               />
               <m.div
-                style={prefersReducedMotion ? undefined : { y: parallaxY }}
+                style={prefersReducedMotion ? undefined : { y: portraitY }}
                 className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-200 aspect-[4/5] max-h-[65svh] lg:max-h-[580px] w-full"
               >
-                <Image
-                  src={profile.portrait.src}
-                  alt={profile.portrait.alt ?? profile.name}
-                  width={profile.portrait.width}
-                  height={profile.portrait.height}
-                  priority
-                  sizes="(min-width: 1024px) 40vw, (min-width: 640px) 400px, 92vw"
-                  className="w-full h-full object-cover object-[center_14%]"
-                />
+                <m.div
+                  initial={
+                    prefersReducedMotion ? false : { scale: 1.05, opacity: 0.9 }
+                  }
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.95, ease: EASE, delay: 0.16 }}
+                  className="w-full h-full"
+                >
+                  <Image
+                    src={profile.portrait.src}
+                    alt={profile.portrait.alt ?? profile.name}
+                    width={profile.portrait.width}
+                    height={profile.portrait.height}
+                    priority
+                    sizes="(min-width: 1024px) 40vw, (min-width: 640px) 400px, 92vw"
+                    className="w-full h-full object-cover object-[center_14%]"
+                  />
+                </m.div>
               </m.div>
             </div>
           </m.div>
@@ -161,12 +175,12 @@ export function Hero({ profile }: HeroProps) {
         <div className="max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 pt-8 hidden lg:block [@media(max-height:700px)]:hidden motion-reduce:hidden">
           <a
             href="#about"
-            className="inline-flex items-center gap-3 text-xs font-display font-semibold uppercase tracking-[0.16em] text-slate-600 hover:text-brand-navy transition-colors"
+            className="group inline-flex items-center gap-3 text-xs font-display font-semibold uppercase tracking-[0.16em] text-slate-600 hover:text-brand-navy transition-colors"
           >
             <span>Scroll</span>
             <span
               aria-hidden="true"
-              className="block w-10 h-px bg-brand-navy/40"
+              className="block w-10 group-hover:w-14 h-px bg-brand-navy/45 group-hover:bg-brand-royal transition-all duration-300"
             />
           </a>
         </div>

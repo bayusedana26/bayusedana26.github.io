@@ -11,6 +11,19 @@ export interface MarqueeProps {
   className?: string;
 }
 
+const OPTICAL_LOGO_HEIGHT: Record<string, string> = {
+  indofun: "h-11 sm:h-12 max-w-[140px]",
+  glints: "h-9 sm:h-11 max-w-[145px]",
+  "bank-indonesia": "h-7 sm:h-9 max-w-[185px]",
+  "asosiasi-ai-indonesia": "h-8 sm:h-10 max-w-[180px]",
+  "binus-university": "h-9 sm:h-11 max-w-[155px]",
+  "universitas-terbuka": "h-9 sm:h-11 max-w-[145px]",
+  "universitas-trisakti": "h-9 sm:h-11 max-w-[140px]",
+  "pusdiklat-tni": "h-9 sm:h-11 max-w-[120px]",
+  "untag-samarinda": "h-9 sm:h-11 max-w-[120px]",
+  ashaedu: "h-9 sm:h-11 max-w-[120px]",
+};
+
 function MarqueeItem({
   partner,
   decorative,
@@ -19,18 +32,24 @@ function MarqueeItem({
   decorative?: boolean;
 }) {
   const tooltip = `${partner.name}: ${partner.context}`;
+  const opticalSize =
+    OPTICAL_LOGO_HEIGHT[partner.id] ??
+    "h-8 sm:h-10 max-w-[155px] sm:max-w-[175px]";
 
   return (
     <li className="shrink-0 group/item" title={tooltip}>
       {partner.logo ? (
-        <div className="flex items-center justify-center h-9 sm:h-11 px-1">
+        <div className="flex items-center justify-center h-11 sm:h-12 px-1">
           <Image
             src={partner.logo.src}
             alt={decorative ? "" : partner.name}
             width={partner.logo.width}
             height={partner.logo.height}
             loading="eager"
-            className="h-8 sm:h-10 w-auto max-w-[155px] sm:max-w-[175px] object-contain grayscale opacity-65 transition duration-300 group-hover/item:grayscale-0 group-hover/item:opacity-100"
+            className={cn(
+              "w-auto object-contain grayscale opacity-65 transition duration-300 group-hover/item:grayscale-0 group-hover/item:opacity-100",
+              opticalSize
+            )}
           />
         </div>
       ) : (

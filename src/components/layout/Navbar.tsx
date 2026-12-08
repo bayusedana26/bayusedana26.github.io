@@ -2,6 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -30,9 +37,17 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -144,13 +159,18 @@ export function Navbar() {
                 )}
               >
                 {link.label}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-brand-royal transition-opacity duration-200",
-                    isActive ? "opacity-100" : "opacity-0"
-                  )}
-                />
+                {isActive && (
+                  <m.span
+                    layoutId="nav-active-underline"
+                    transition={{
+                      type: "spring",
+                      stiffness: 420,
+                      damping: 34,
+                    }}
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-brand-royal"
+                  />
+                )}
               </a>
             );
           })}
@@ -160,7 +180,9 @@ export function Navbar() {
           <Button
             href="/#contact"
             variant="primary"
-            aria-current={pathname === "/" && activeId === "contact" ? "true" : undefined}
+            aria-current={
+              pathname === "/" && activeId === "contact" ? "true" : undefined
+            }
             className="min-h-10 px-4 py-2 text-sm"
           >
             Contact
@@ -189,52 +211,68 @@ export function Navbar() {
         </button>
       </div>
 
-      {mobileOpen && (
-        <nav
-          id="mobile-nav-panel"
-          aria-label="Mobile navigation"
-          className="lg:hidden bg-white border-b border-slate-200 shadow-sm"
-        >
-          <div className="max-w-container mx-auto px-5 sm:px-8 py-4 flex flex-col gap-1">
-            {NAV_LINKS.map((link, index) => {
-              const isActive = pathname === "/" && activeId === link.id;
-              return (
-                <a
-                  key={link.id}
-                  ref={index === 0 ? firstMobileLinkRef : undefined}
-                  href={`/#${link.id}`}
-                  onClick={() => setMobileOpen(false)}
-                  aria-current={isActive ? "true" : undefined}
-                  className={cn(
-                    "flex items-center justify-between min-h-11 px-3 rounded-md text-base font-medium transition-colors",
-                    isActive
-                      ? "bg-slate-100 text-brand-royal"
-                      : "text-brand-navy hover:bg-slate-50"
-                  )}
-                >
-                  <span>{link.label}</span>
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-brand-royal"
-                    />
-                  )}
-                </a>
-              );
-            })}
-            <div className="pt-3 mt-2 border-t border-slate-200">
-              <Button
-                href="/#contact"
-                variant="primary"
-                onClick={() => setMobileOpen(false)}
-                className="w-full"
-              >
-                Contact
-              </Button>
-            </div>
-          </div>
-        </nav>
+      {pathname === "/" && !prefersReducedMotion && (
+        <m.div
+          aria-hidden="true"
+          data-reading-progress
+          style={{ scaleX, transformOrigin: "0%" }}
+          className="absolute left-0 right-0 bottom-0 h-[2px] bg-brand-royal pointer-events-none"
+        />
       )}
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <m.nav
+            key="mobile-nav-panel"
+            id="mobile-nav-panel"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden bg-white border-b border-slate-200 shadow-sm"
+          >
+            <div className="max-w-container mx-auto px-5 sm:px-8 py-4 flex flex-col gap-1">
+              {NAV_LINKS.map((link, index) => {
+                const isActive = pathname === "/" && activeId === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    ref={index === 0 ? firstMobileLinkRef : undefined}
+                    href={`/#${link.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "flex items-center justify-between min-h-11 px-3 rounded-md text-base font-medium transition-colors",
+                      isActive
+                        ? "bg-slate-100 text-brand-royal"
+                        : "text-brand-navy hover:bg-slate-50"
+                    )}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-brand-royal"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+              <div className="pt-3 mt-2 border-t border-slate-200">
+                <Button
+                  href="/#contact"
+                  variant="primary"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full"
+                >
+                  Contact
+                </Button>
+              </div>
+            </div>
+          </m.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

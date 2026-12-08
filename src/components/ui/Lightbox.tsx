@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GalleryItem } from "@/types";
 
@@ -23,10 +23,12 @@ export function Lightbox({
   returnFocusTo,
 }: LightboxProps) {
   const [mounted, setMounted] = useState(false);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartX = useRef<number | null>(null);
   const wasOpen = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const isOpen = activeIndex !== null && items[activeIndex] !== undefined;
   const current = isOpen ? items[activeIndex] : null;
@@ -37,13 +39,28 @@ export function Lightbox({
 
   const goPrev = useCallback(() => {
     if (activeIndex === null || items.length === 0) return;
+    setDirection(-1);
     onNavigate((activeIndex - 1 + items.length) % items.length);
   }, [activeIndex, items.length, onNavigate]);
 
   const goNext = useCallback(() => {
     if (activeIndex === null || items.length === 0) return;
+    setDirection(1);
     onNavigate((activeIndex + 1) % items.length);
   }, [activeIndex, items.length, onNavigate]);
+
+  // Preload adjacent gallery photos while lightbox is open for instant stepping.
+  useEffect(() => {
+    if (!isOpen || activeIndex === null || items.length < 2) return;
+    const prevSrc = items[(activeIndex - 1 + items.length) % items.length]?.src;
+    const nextSrc = items[(activeIndex + 1) % items.length]?.src;
+    for (const src of [prevSrc, nextSrc]) {
+      if (src) {
+        const preload = new window.Image();
+        preload.src = src;
+      }
+    }
+  }, [isOpen, activeIndex, items]);
 
   useEffect(() => {
     if (isOpen) {
@@ -123,6 +140,8 @@ export function Lightbox({
     }
   };
 
+  const slideOffset = prefersReducedMotion ? 0 : 28;
+
   return createPortal(
     <AnimatePresence>
       {isOpen && current && activeIndex !== null && (
@@ -131,7 +150,7 @@ export function Lightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.24 }}
           onClick={onClose}
           className="fixed inset-0 z-[100] bg-brand-navy/95 flex flex-col justify-between p-4 sm:p-6 lg:p-8"
         >
@@ -164,23 +183,33 @@ export function Lightbox({
               </button>
             </div>
 
-            <div className="flex-1 min-h-0 flex items-center justify-center">
-              <m.div
-                key={current.id}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-center justify-center max-h-full max-w-full"
-              >
-                <Image
-                  src={current.src}
-                  alt={current.alt}
-                  width={current.width ?? 1600}
-                  height={current.height ?? 1000}
-                  className="max-h-[68svh] sm:max-h-[76svh] w-auto max-w-full object-contain rounded-lg"
-                />
-              </m.div>
+            <div className="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                <m.div
+                  key={current.id}
+                  initial={{
+                    opacity: 0,
+                    x: direction * slideOffset,
+                    scale: 0.985,
+                  }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{
+                    opacity: 0,
+                    x: -direction * slideOffset,
+                    scale: 0.985,
+                  }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center max-h-full max-w-full"
+                >
+                  <Image
+                    src={current.src}
+                    alt={current.alt}
+                    width={current.width ?? 1600}
+                    height={current.height ?? 1000}
+                    className="max-h-[68svh] sm:max-h-[76svh] w-auto max-w-full object-contain rounded-lg"
+                  />
+                </m.div>
+              </AnimatePresence>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t border-white/15 text-white">

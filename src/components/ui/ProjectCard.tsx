@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, FileText, Lock } from "lucide-react";
+import { ExternalLink, Eye, FileText, Lock } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Project } from "@/types";
 import { cn } from "@/lib/utils";
@@ -9,16 +9,24 @@ import { cn } from "@/lib/utils";
 export interface ProjectCardProps {
   project: Project;
   featured?: boolean;
+  onPreviewNda?: (project: Project, trigger: HTMLElement) => void;
 }
 
-export function ProjectCard({ project, featured = false }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  featured = false,
+  onPreviewNda,
+}: ProjectCardProps) {
   const visibleTags = project.tags.slice(0, 4);
+  const isNda = Boolean(project.confidential);
 
   return (
     <article
       className={cn(
-        "group flex flex-col rounded-xl bg-white border border-slate-200 overflow-hidden transition-colors duration-200 hover:border-brand-navy/40",
-        featured && "md:col-span-2 lg:col-span-2"
+        "group h-full flex flex-col rounded-xl bg-white border overflow-hidden transition-colors duration-200",
+        isNda
+          ? "border-slate-200 hover:border-red-300"
+          : "border-slate-200 hover:border-brand-navy/45"
       )}
     >
       <div
@@ -39,6 +47,10 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           }
           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-slate-900/5"
+        />
       </div>
 
       <div className="flex-1 flex flex-col p-6 sm:p-7">
@@ -46,14 +58,30 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           <span className="font-display font-semibold uppercase tracking-[0.1em] text-brand-royal">
             {project.category}
           </span>
-          {project.status && (
-            <span className="font-medium text-slate-600">{project.status}</span>
+
+          {isNda ? (
+            <span className="inline-flex items-center gap-1.5 rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700">
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 rounded-full bg-red-600 shrink-0"
+              />
+              <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span>NDA · Cover Only</span>
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 rounded-full bg-emerald-600 shrink-0"
+              />
+              <span>Public · {project.typeLabel}</span>
+            </span>
           )}
         </div>
 
         <h3
           className={cn(
-            "font-display font-bold tracking-tight text-brand-navy mt-2.5 leading-snug",
+            "font-display font-bold tracking-tight text-brand-navy mt-3 leading-snug",
             featured ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"
           )}
         >
@@ -120,11 +148,29 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
             </a>
           )}
 
-          {project.confidential && !project.projectUrl && !project.caseStudy && (
-            <span className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-slate-600">
-              <Lock className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
-              <span>{project.status ?? "Confidential: cover page only"}</span>
-            </span>
+          {isNda && !project.projectUrl && !project.caseStudy && (
+            <div className="flex flex-wrap items-center justify-between gap-3 w-full">
+              {onPreviewNda ? (
+                <button
+                  type="button"
+                  onClick={(event) => onPreviewNda(project, event.currentTarget)}
+                  aria-label={`Preview NDA cover: ${project.title}`}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-md border border-red-200 bg-red-50 text-red-700 text-sm font-medium hover:bg-red-100 hover:border-red-300 transition-colors"
+                >
+                  <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Preview Cover</span>
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-red-700">
+                  <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>NDA Restricted</span>
+                </span>
+              )}
+
+              <span className="text-xs font-medium text-slate-600">
+                Full deck under NDA
+              </span>
+            </div>
           )}
         </div>
       </div>

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { getProjectBySlug, getProjects } from "@/lib/content";
 
@@ -69,6 +69,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const { caseStudy } = project;
   const techList = caseStudy.technology ?? project.tags;
   const visuals = caseStudy.visuals ?? [project.image];
+
+  const allCaseStudies = getProjects().filter((item) => Boolean(item.caseStudy));
+  const currentIdx = allCaseStudies.findIndex((item) => item.id === project.id);
+  const nextCaseStudy =
+    allCaseStudies.length > 1
+      ? allCaseStudies[(currentIdx + 1) % allCaseStudies.length]
+      : null;
 
   const textSections: {
     number: string;
@@ -260,6 +267,49 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <PendingPlaceholder section="visual documentation" />
             )}
           </section>
+
+          <footer className="pt-10 mt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {nextCaseStudy && (
+              <Link
+                href={`/work/${nextCaseStudy.id}`}
+                className="group rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between gap-3 hover:border-brand-navy transition-colors"
+              >
+                <span className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
+                  Next Case Study
+                </span>
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="font-display text-lg font-bold text-brand-navy group-hover:text-brand-royal transition-colors leading-snug">
+                      {nextCaseStudy.title}
+                    </p>
+                    <p className="text-xs text-slate-600 mt-1">
+                      {nextCaseStudy.category}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className="w-5 h-5 text-brand-navy shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            )}
+
+            <div className="rounded-xl bg-brand-navy text-white p-6 flex flex-col justify-between gap-4">
+              <div className="space-y-1">
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-electric">
+                  Work Together
+                </p>
+                <p className="font-display text-lg font-bold text-white leading-snug">
+                  Interested in a similar digital product or AI workflow?
+                </p>
+              </div>
+              <div>
+                <Button href="/#contact" variant="onDark">
+                  Start a Conversation
+                </Button>
+              </div>
+            </div>
+          </footer>
         </div>
       </div>
     </article>

@@ -71,12 +71,22 @@ export const partners: Partner[] = [
     name: "ShopeePay",
     relationship: "industry-collaboration",
     context: "Payment integration & promo campaigns at Indofun",
+    logo: {
+      src: "/images/organizations/shopeepay.webp",
+      width: 160,
+      height: 160,
+    },
   },
   {
     id: "dana",
     name: "DANA",
     relationship: "industry-collaboration",
     context: "Payment gateway integration at Indofun",
+    logo: {
+      src: "/images/organizations/dana.webp",
+      width: 540,
+      height: 158,
+    },
   },
 
   // Institutional engagements (Top 5 featured in card + additional in marquee & summary)
@@ -127,6 +137,11 @@ export const partners: Partner[] = [
     relationship: "institutional-engagement",
     context: "Applied AI & technology training",
     featuredTop: true,
+    logo: {
+      src: "/images/organizations/unika-atma-jaya.webp",
+      width: 401,
+      height: 135,
+    },
   },
   {
     id: "pusdiklat-tni",

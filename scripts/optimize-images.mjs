@@ -167,6 +167,23 @@ const logoWebpManifest = [
     maxHeight: 160,
   },
   {
+    in: "public/assets/logos/unika-atma-jaya.png",
+    out: "public/images/organizations/unika-atma-jaya.webp",
+    maxHeight: 160,
+    trim: true,
+  },
+  {
+    in: "public/assets/logos/shopeepay.png",
+    out: "public/images/organizations/shopeepay.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/dana.png",
+    out: "public/images/organizations/dana.webp",
+    maxHeight: 160,
+    trim: true,
+  },
+  {
     in: "public/assets/logos/asosiasi-ai.png",
     out: "public/images/organizations/asosiasi-ai.webp",
     maxHeight: 160,

@@ -9,7 +9,8 @@ export interface PartnersProps {
 
 function PartnerRow({ item }: { item: Partner }) {
   const badgeAsset = item.iconLogo ?? item.logo;
-  const isFullBleed = item.id === "itstep-academy";
+  const isFullBleed =
+    item.id === "itstep-academy" || item.id === "shopeepay";
 
   return (
     <li className="flex items-center gap-3.5">
@@ -18,7 +19,7 @@ function PartnerRow({ item }: { item: Partner }) {
         alt={item.name}
         width={badgeAsset?.width ?? 40}
         height={badgeAsset?.height ?? 40}
-        className={isFullBleed ? "w-10 h-10 p-0" : "w-10 h-10 p-1.5"}
+        className={isFullBleed ? "w-10 h-10 p-0" : "w-10 h-10 p-1"}
       />
       <div className="min-w-0">
         <p className="text-sm font-semibold text-brand-navy leading-snug">

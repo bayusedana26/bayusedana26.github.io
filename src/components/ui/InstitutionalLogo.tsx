@@ -2,43 +2,62 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Building2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface InstitutionalLogoProps {
   src?: string;
   alt: string;
+  width?: number;
+  height?: number;
   className?: string;
-  size?: number;
+}
+
+function getInitials(label: string): string {
+  const words = label
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length === 0) return "?";
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
 }
 
 export const InstitutionalLogo: React.FC<InstitutionalLogoProps> = ({
   src,
   alt,
-  className = "w-10 h-10 p-1.5",
-  size = 40,
+  width = 48,
+  height = 48,
+  className = "w-11 h-11 p-1.5",
 }) => {
   const [hasError, setHasError] = useState(false);
 
   if (!src || hasError) {
     return (
       <div
-        className={`flex items-center justify-center rounded-lg bg-neutral-100 dark:bg-neutral-800 text-editorial-light-muted dark:text-editorial-dark-muted border border-editorial-light-border/60 dark:border-neutral-700/60 shrink-0 ${className}`}
+        aria-hidden="true"
+        className={cn(
+          "flex items-center justify-center rounded-lg bg-slate-100 text-brand-navy border border-slate-200 font-display text-xs font-bold tracking-tight shrink-0",
+          className
+        )}
       >
-        <Building2 className="w-4 h-4 opacity-75" />
+        {getInitials(alt)}
       </div>
     );
   }
 
   return (
     <div
-      className={`relative flex items-center justify-center rounded-lg bg-white border border-neutral-200/80 dark:border-neutral-700/80 shadow-xs dark:shadow-md dark:shadow-black/40 ring-1 ring-black/5 dark:ring-white/10 shrink-0 overflow-hidden transition-all duration-200 hover:scale-105 ${className}`}
+      className={cn(
+        "relative flex items-center justify-center rounded-lg bg-white border border-slate-200 shrink-0 overflow-hidden",
+        className
+      )}
       title={alt}
     >
       <Image
         src={src}
         alt={alt}
-        width={size}
-        height={size}
+        width={width}
+        height={height}
         className="w-full h-full object-contain"
         onError={() => setHasError(true)}
       />

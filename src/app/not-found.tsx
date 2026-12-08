@@ -3,22 +3,22 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="editorial-container min-h-[60vh] flex flex-col items-center justify-center text-center py-20 space-y-4">
-      <span className="font-mono text-xs uppercase tracking-widest text-editorial-light-accent dark:text-editorial-dark-accent font-semibold">
-        404 / NOT FOUND
-      </span>
-      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-editorial-light-text dark:text-editorial-dark-text">
-        Page Not Found
-      </h1>
-      <p className="text-sm text-editorial-light-muted dark:text-editorial-dark-muted max-w-md">
-        The requested resource or page does not exist. Please return to the main profile overview.
+    <div className="max-w-container mx-auto min-h-[60vh] flex flex-col items-center justify-center text-center px-5 sm:px-8 py-24 space-y-5">
+      <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
+        404 / Not Found
       </p>
-      <div className="pt-4">
+      <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-brand-navy">
+        Page not found
+      </h1>
+      <p className="text-base text-slate-600 max-w-md leading-relaxed">
+        The page you requested does not exist or has moved. Return to the main portfolio.
+      </p>
+      <div className="pt-2">
         <Link
           href="/"
-          className="inline-flex items-center space-x-2 rounded-md px-4 py-2 text-xs font-semibold bg-editorial-light-text dark:bg-editorial-dark-text text-editorial-light-bg dark:text-editorial-dark-bg hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-md bg-brand-navy text-white text-sm font-medium hover:bg-brand-royal transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Return Home</span>
         </Link>
       </div>

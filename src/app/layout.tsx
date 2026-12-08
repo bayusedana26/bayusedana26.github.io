@@ -1,55 +1,70 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/context/ThemeContext";
-import { LanguageProvider } from "@/context/LanguageContext";
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-space-grotesk",
   display: "swap",
 });
+
+const SITE_URL = "https://bayusedana26.github.io";
+const PAGE_TITLE = "Bayu Sedana | Software Engineer, Product & AI Specialist";
+const PAGE_DESCRIPTION =
+  "Bayu Sedana is a software engineer and AI specialist focused on building digital solutions, practical AI applications, and technology-driven products.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bayusedana26.github.io"),
-  title: "Bayu Sedana | Software & Data Specialist",
-  description:
-    "IT professional with 5+ years of experience across software engineering, data analytics, project management, and corporate technical training.",
+  metadataBase: new URL(SITE_URL),
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Bayu Sedana",
-    "IT Professional",
-    "Software Development",
+    "Software Engineer",
+    "Product Thinker",
+    "AI Specialist",
+    "Applied AI",
+    "Machine Learning",
     "Data Analytics",
-    "Project Management",
+    "AI Training Indonesia",
     "Python",
     "SQL",
-    "Technical Mentor",
-    "Data Analyst",
+    "Node.js",
   ],
   authors: [{ name: "Bayu Sedana", url: "https://github.com/bayusedana26" }],
   creator: "Bayu Sedana",
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: "id_ID",
-    url: "https://bayusedana26.github.io",
-    siteName: "Bayu Sedana | Software & Data Specialist",
-    title: "Bayu Sedana | Software & Data Specialist",
-    description:
-      "IT professional specializing across software engineering, data analytics, project management, and corporate technical training.",
+    url: SITE_URL,
+    siteName: "Bayu Sedana",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [
+      {
+        url: "/images/og/bayu-sedana-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Bayu Sedana, Software Engineer, Product Thinker and AI Specialist",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bayu Sedana | Software & Data Specialist",
-    description:
-      "IT professional specializing across software engineering, data analytics, project management, and corporate technical training.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ["/images/og/bayu-sedana-og.jpg"],
   },
   robots: {
     index: true,
@@ -66,39 +81,50 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Bayu Sedana",
-    jobTitle: "IT Professional & Technical Consultant",
-    url: "https://bayusedana26.github.io",
+    jobTitle: "Software Engineer, Product & AI Specialist",
+    url: SITE_URL,
     sameAs: [
       "https://github.com/bayusedana26",
       "https://www.linkedin.com/in/bayusedana/",
+      "https://medium.com/@bayusedana26",
       "https://public.tableau.com/app/profile/bayusedana/vizzes",
     ],
     knowsAbout: [
-      "Software Development",
+      "Software Engineering",
+      "Product Thinking",
+      "Applied Artificial Intelligence",
+      "Generative AI",
+      "Machine Learning",
       "Data Analytics",
-      "Python",
-      "SQL",
-      "Tableau",
-      "Business Intelligence",
-      "Technical Mentoring",
+      "Workflow Automation",
+      "Technical Training",
     ],
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} ${geistMono.variable} font-sans min-h-screen flex flex-col`}>
-        <ThemeProvider>
-          <LanguageProvider>
-            <Navbar />
-            <div className="flex-1 flex flex-col min-h-0 w-full">{children}</div>
-          </LanguageProvider>
-        </ThemeProvider>
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} font-sans bg-brand-paper text-brand-navy antialiased min-h-screen flex flex-col`}
+      >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-brand-navy focus:text-white focus:text-sm focus:font-medium"
+        >
+          Skip to main content
+        </a>
+        <Navbar />
+        <MotionProvider>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+        </MotionProvider>
+        <Footer />
       </body>
     </html>
   );

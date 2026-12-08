@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#071D49" />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="26"
+    font-weight="700"
+    letter-spacing="-1"
+  >BS</text>
+  <rect x="20" y="48" width="24" height="3" rx="1.5" fill="#16A5F5" />
+</svg>

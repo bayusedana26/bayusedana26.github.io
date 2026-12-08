@@ -1,60 +1,136 @@
-export type Language = "id" | "en";
-
-export type Theme = "light" | "dark" | "system";
-
-export type Experience = {
-  id: string;
-  company: string;
-  logo?: string;
-  role: {
-    en: string;
-    id: string;
-  };
-  start: string;
-  end: string;
-  category: "formal" | "freelance";
-  typeLabel?: {
-    en: string;
-    id: string;
-  };
-  description: {
-    en: string[];
-    id: string[];
-  };
-  tags?: string[];
-  clients?: string[];
-  current?: boolean;
+export type ImageAsset = {
+  src: string;
+  width: number;
+  height: number;
+  alt?: string;
 };
 
-export type ProjectCategory = "all" | "colab" | "apps" | "tableau" | "indofun" | "workshop";
+export type ProfilePillar = {
+  number: string;
+  title: string;
+  detail: string;
+};
+
+export type ProfileContacts = {
+  whatsapp: string;
+  email: string;
+  linkedin: string;
+  github: string;
+  medium: string;
+  tableau: string;
+};
+
+export type Profile = {
+  name: string;
+  title: string;
+  headline: string;
+  headlineHighlight: string;
+  supportingCopy: string;
+  tagline: string;
+  location: string;
+  availability: {
+    show: boolean;
+    label: string;
+  };
+  portrait: ImageAsset;
+  about: {
+    statement: string;
+    approach: string;
+    summary: string;
+    pillars: ProfilePillar[];
+  };
+  contacts: ProfileContacts;
+};
+
+export type PartnerRelationship =
+  | "employer"
+  | "training-partner"
+  | "institutional-engagement"
+  | "industry-collaboration";
+
+export type Partner = {
+  id: string;
+  name: string;
+  relationship: PartnerRelationship;
+  context: string;
+  logo?: ImageAsset;
+  needsVerification?: boolean;
+};
+
+export type ExpertiseItem = {
+  name: string;
+  evidence: string;
+  confirmed: boolean;
+};
+
+export type ExpertiseGroup = {
+  id: string;
+  title: string;
+  summary: string;
+  items: ExpertiseItem[];
+};
+
+export type ToolItem = {
+  name: string;
+  icon?: string;
+};
+
+export type ProjectCategory =
+  | "Software Development"
+  | "AI Applications"
+  | "Data Analytics"
+  | "Automation"
+  | "Digital Products"
+  | "Technical Solutions";
+
+export type CaseStudy = {
+  overview?: string;
+  problem?: string;
+  approach?: string;
+  solution?: string;
+  technology?: string[];
+  outcome?: string;
+  visuals?: ImageAsset[];
+};
 
 export type Project = {
   id: string;
   title: string;
   category: ProjectCategory;
-  categoryBadge: {
-    en: string;
-    id: string;
-  };
-  typePill: {
-    en: string;
-    id: string;
-  };
-  description: {
-    en: string;
-    id: string;
-  };
-  image: string;
-  link?: string;
-  linkText?: {
-    en: string;
-    id: string;
-  };
-  ndaNote?: {
-    en: string;
-    id: string;
-  };
-  tags?: string[];
+  typeLabel: string;
+  description: string;
+  image: ImageAsset;
+  tags: string[];
+  status?: string;
+  projectUrl?: string;
+  githubUrl?: string;
+  linkLabel?: string;
+  confidential?: boolean;
+  caseStudy?: CaseStudy;
+};
+
+export type ExperienceItem = {
+  id: string;
+  organization: string;
+  logo?: ImageAsset;
+  role: string;
+  start: string;
+  end: string;
+  current: boolean;
+  employmentType: string;
+  summary: string;
+  responsibilities: string[];
+  achievements: string[];
+  tags: string[];
+};
+
+export type Education = {
+  id: string;
+  institution: string;
+  degree: string;
+  period: string;
+  gpa?: string;
+  logo?: ImageAsset;
 };
 
 export type Certification = {
@@ -64,53 +140,17 @@ export type Certification = {
   date: string;
   credentialId?: string;
   verifyUrl?: string;
-  image: string;
-  badge: string;
-  description?: {
-    en: string;
-    id: string;
-  };
 };
 
 export type GalleryItem = {
   id: string;
-  title: {
-    en: string;
-    id: string;
-  };
-  client: "bi" | "binus" | "ut" | "untag" | "kuliah-umum" | "dana-pensiun";
-  clientLabel: {
-    en: string;
-    id: string;
-  };
-  image: string;
-  description?: {
-    en: string;
-    id: string;
-  };
-  org?: string;
-  featuredAlbum?: boolean;
-};
-
-export type InstitutionPartner = {
-  name: string;
-  scope: {
-    en: string;
-    id: string;
-  };
-  logo?: string;
-};
-
-export type Education = {
-  institution: string;
-  degree: {
-    en: string;
-    id: string;
-  };
-  period: {
-    en: string;
-    id: string;
-  } | string;
-  gpa?: string;
-  logo?: string;
+  src: string;
+  alt: string;
+  caption?: string;
+  date?: string;
+  organization?: string;
+  location?: string;
+  width?: number;
+  height?: number;
+  crop?: "tall" | "square";
 };

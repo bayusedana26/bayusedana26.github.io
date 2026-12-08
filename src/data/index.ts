@@ -1,10 +1,6 @@
-export {
-  formalExperiences,
-  freelanceExperiences,
-  institutionalPartners,
-  educationList,
-} from "./experience";
-
+export { profile } from "./profile";
+export { partners } from "./partners";
+export { expertiseGroups, tools } from "./expertise";
 export { projects } from "./projects";
-export { certifications } from "./certifications";
-export { featuredBIPhotos, otherGallerySessions } from "./gallery";
+export { experiences, education, certifications } from "./experience";
+export { galleryItems } from "./gallery";

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { getProfile } from "@/lib/content";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -77,6 +78,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const profile = getProfile();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -124,7 +126,11 @@ export default function RootLayout({
             {children}
           </main>
         </MotionProvider>
-        <Footer />
+        <Footer
+          name={profile.name}
+          title={profile.title}
+          contacts={profile.contacts}
+        />
       </body>
     </html>
   );

@@ -1,8 +1,23 @@
-// Layout Components
 export { Navbar } from "./layout/Navbar";
 export { Footer } from "./layout/Footer";
-export { ThemeToggle } from "./layout/ThemeToggle";
-export { LanguageToggle } from "./layout/LanguageToggle";
-
-// UI Components
-export { WhatsAppIcon, InstitutionalLogo } from "./ui";
+export {
+  BrandIcon,
+  Button,
+  InstitutionalLogo,
+  Lightbox,
+  Marquee,
+  ProjectCard,
+  Reveal,
+  SectionHeading,
+  TextMark,
+} from "./ui";
+export {
+  About,
+  Contact,
+  Experience,
+  Expertise,
+  Gallery,
+  Hero,
+  Partners,
+  Work,
+} from "./sections";

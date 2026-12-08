@@ -1,0 +1,267 @@
+import React from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { getProjectBySlug, getProjects } from "@/lib/content";
+
+export const dynamicParams = false;
+
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return getProjects()
+    .filter((project) => Boolean(project.caseStudy))
+    .map((project) => ({ slug: project.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project) {
+    return { title: "Case Study Not Found | Bayu Sedana" };
+  }
+
+  return {
+    title: `${project.title} | Bayu Sedana`,
+    description: project.description,
+    alternates: {
+      canonical: `/work/${project.id}`,
+    },
+    openGraph: {
+      title: `${project.title} | Bayu Sedana`,
+      description: project.description,
+      images: [
+        {
+          url: project.image.src,
+          width: project.image.width,
+          height: project.image.height,
+          alt: project.image.alt ?? project.title,
+        },
+      ],
+    },
+  };
+}
+
+function PendingPlaceholder({ section }: { section: string }) {
+  return (
+    <div className="rounded-lg border border-dashed border-slate-300 bg-white px-5 py-4 text-sm text-slate-600">
+      Content pending: Bayu to provide the {section} details.
+    </div>
+  );
+}
+
+export default async function CaseStudyPage({ params }: PageProps) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project || !project.caseStudy) {
+    notFound();
+  }
+
+  const { caseStudy } = project;
+  const techList = caseStudy.technology ?? project.tags;
+  const visuals = caseStudy.visuals ?? [project.image];
+
+  const textSections: {
+    number: string;
+    label: string;
+    keyName: string;
+    content?: string;
+  }[] = [
+    { number: "01", label: "Overview", keyName: "overview", content: caseStudy.overview },
+    { number: "02", label: "Problem", keyName: "problem", content: caseStudy.problem },
+    { number: "03", label: "Approach", keyName: "approach", content: caseStudy.approach },
+    { number: "04", label: "Solution", keyName: "solution", content: caseStudy.solution },
+  ];
+
+  return (
+    <article className="py-12 sm:py-16 lg:py-20">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
+        <Link
+          href="/#work"
+          className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-brand-navy hover:text-brand-royal transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Back to Selected Work</span>
+        </Link>
+
+        <header className="mt-6 pb-8 border-b border-slate-200 space-y-5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="font-display font-semibold uppercase tracking-[0.14em] text-brand-royal">
+              {project.category}
+            </span>
+            {project.status && (
+              <span className="font-medium text-slate-600">{project.status}</span>
+            )}
+          </div>
+
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08] text-brand-navy">
+            {project.title}
+          </h1>
+
+          <ul aria-label="Project tags" className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+
+          {project.projectUrl && (
+            <div className="pt-1">
+              <Button href={project.projectUrl} variant="primary" external>
+                <span>{project.linkLabel ?? "Open project"}</span>
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            </div>
+          )}
+        </header>
+
+        <div className="mt-10 space-y-10">
+          {textSections.map((section) => (
+            <section
+              key={section.label}
+              aria-labelledby={`cs-${section.keyName}`}
+              className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
+            >
+              <div className="md:col-span-4 flex items-baseline gap-3">
+                <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
+                  {section.number}
+                </span>
+                <h2
+                  id={`cs-${section.keyName}`}
+                  className="font-display text-lg sm:text-xl font-bold text-brand-navy"
+                >
+                  {section.label}
+                </h2>
+              </div>
+              <div className="md:col-span-8">
+                {section.content ? (
+                  <p className="text-base text-slate-700 leading-relaxed">
+                    {section.content}
+                  </p>
+                ) : (
+                  <PendingPlaceholder section={section.keyName} />
+                )}
+              </div>
+            </section>
+          ))}
+
+          <section
+            aria-labelledby="cs-technology"
+            className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 pt-2"
+          >
+            <div className="md:col-span-4 flex items-baseline gap-3">
+              <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
+                05
+              </span>
+              <h2
+                id="cs-technology"
+                className="font-display text-lg sm:text-xl font-bold text-brand-navy"
+              >
+                Technology
+              </h2>
+            </div>
+            <div className="md:col-span-8">
+              {techList.length > 0 ? (
+                <ul className="flex flex-wrap gap-2.5">
+                  {techList.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-brand-navy"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <PendingPlaceholder section="technology" />
+              )}
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="cs-outcome"
+            className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 pt-2"
+          >
+            <div className="md:col-span-4 flex items-baseline gap-3">
+              <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
+                06
+              </span>
+              <h2
+                id="cs-outcome"
+                className="font-display text-lg sm:text-xl font-bold text-brand-navy"
+              >
+                Outcome
+              </h2>
+            </div>
+            <div className="md:col-span-8">
+              {caseStudy.outcome ? (
+                <p className="text-base text-slate-700 leading-relaxed">
+                  {caseStudy.outcome}
+                </p>
+              ) : (
+                <PendingPlaceholder section="outcome" />
+              )}
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="cs-visuals"
+            className="pt-8 border-t border-slate-200 space-y-5"
+          >
+            <div className="flex items-baseline gap-3">
+              <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
+                07
+              </span>
+              <h2
+                id="cs-visuals"
+                className="font-display text-lg sm:text-xl font-bold text-brand-navy"
+              >
+                Visual Documentation
+              </h2>
+            </div>
+
+            {visuals.length > 0 ? (
+              <div className="space-y-6">
+                {visuals.map((visual) => (
+                  <figure
+                    key={visual.src}
+                    className="rounded-xl overflow-hidden border border-slate-200 bg-white"
+                  >
+                    <Image
+                      src={visual.src}
+                      alt={visual.alt ?? project.title}
+                      width={visual.width}
+                      height={visual.height}
+                      sizes="(min-width: 1024px) 896px, 95vw"
+                      className="w-full h-auto block"
+                    />
+                    {visual.alt && (
+                      <figcaption className="px-4 py-3 text-xs text-slate-600 border-t border-slate-100">
+                        {visual.alt}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <PendingPlaceholder section="visual documentation" />
+            )}
+          </section>
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -48,6 +48,8 @@ const config: Config = {
       animation: {
         marquee: "marquee 55s linear infinite",
         "marquee-reverse": "marquee 65s linear infinite reverse",
+        "tools-ltr": "marquee 38s linear infinite reverse",
+        "tools-rtl": "marquee 44s linear infinite",
       },
     },
   },

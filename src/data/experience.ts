@@ -1,6 +1,7 @@
 import { Certification, Education, ExperienceItem } from "@/types";
 
 export const experiences: ExperienceItem[] = [
+  // 3 Official Full-Time Roles
   {
     id: "asosiasi-ai-indonesia",
     organization: "Asosiasi AI Indonesia",
@@ -15,62 +16,16 @@ export const experiences: ExperienceItem[] = [
     current: true,
     employmentType: "Full-Time",
     summary:
-      "Leading applied AI instruction, curriculum design, and BNSP competency assessment for corporate, institutional, and university cohorts.",
+      "Leading applied AI instruction, curriculum design, and internal training assessments for corporate, government, and university cohorts.",
     responsibilities: [
-      "Develop training materials and curricula in applied machine learning, Python data analytics, and AI API integration aligned with client learning goals.",
-      "Deliver online and offline AI training and technical product education to university students and working professionals.",
-      "Explain complex AI tools and practical use cases in clear, audience-oriented sessions.",
-      "Assess participant competency, provide structured feedback, and guide learners toward national BNSP certification.",
+      "Design practical training curricula in generative AI, Python data analytics, machine learning, and AI API integration.",
+      "Deliver online and offline workshops for corporate teams, public institutions, and university students.",
+      "Evaluate participant projects and provide structured technical feedback across training programs.",
     ],
     achievements: [
-      "Notable clients: Bank Indonesia (head office and KPw Jawa Timur), Dana Pensiun Sulselbar, BINUS University, and Universitas Terbuka.",
+      "Delivered training across Bank Indonesia (Pusat, Jawa Timur, Sulsel, Semarang & Banten), BINUS University, Universitas Trisakti, Unika Atma Jaya, Universitas Ciputra Surabaya, Universitas Terbuka, Pusdiklat TNI, and Dana Pensiun.",
     ],
-    tags: ["Python", "Machine Learning", "Curriculum Design", "BNSP Coaching"],
-  },
-  {
-    id: "independent-it-consultant",
-    organization: "IT Solutions, Project Delivery & Custom Decks",
-    role: "Independent IT Consultant & Deck Specialist",
-    start: "Feb 2023",
-    end: "Present",
-    current: true,
-    employmentType: "Freelance",
-    summary:
-      "Advising MSMEs, startups, digital agencies, and students on technical scoping, data automation, and executive presentation decks.",
-    responsibilities: [
-      "Consult with MSME clients, agencies, and students to map business and technical needs and recommend appropriate technology solutions.",
-      "Compare implementation alternatives and communicate trade-offs across cost, functionality, security, and maintenance.",
-      "Support technical project management, API integrations, and data workflow automation.",
-      "Produce executive pitch decks, strategy blueprints, and structured financial models for product validation and fundraising.",
-    ],
-    achievements: [],
-    tags: [
-      "Project Management",
-      "Custom Pitch Decks",
-      "Data Automation",
-      "Business Strategy",
-    ],
-  },
-  {
-    id: "corporate-trainer-mentor",
-    organization: "Technical Trainer & Data Science Mentor",
-    role: "Corporate Trainer & Technical Mentor",
-    start: "Feb 2023",
-    end: "Present",
-    current: true,
-    employmentType: "Freelance",
-    summary:
-      "Delivering hands-on data analysis, Python, SQL, and applied AI workshops across public bootcamps, universities, and government institutions.",
-    responsibilities: [
-      "Deliver in-house AI and data analytics training for institutions including Bank Indonesia KPw Jawa Timur and GenBI Bank Indonesia Sulawesi Selatan.",
-      "Lead live presentations and hands-on coding demonstrations adapted to beginner and practitioner cohorts.",
-      "Evaluate participant projects and provide actionable feedback aligned with competency standards.",
-      "Deliver guest lectures and technical workshops for BINUS Online Learning, Universitas Terbuka, and Pusdiklat TNI.",
-    ],
-    achievements: [
-      "Mentored 100+ participants at Belajarlagi, MySkill, and ITSTEP Academy in Data Analysis, Python, and SQL.",
-    ],
-    tags: ["Python", "SQL", "In-House Training", "BNSP Coaching", "Bank Indonesia"],
+    tags: ["Python", "Generative AI", "Machine Learning", "Curriculum Design"],
   },
   {
     id: "indofun-digital-technology",
@@ -89,21 +44,14 @@ export const experiences: ExperienceItem[] = [
       "Coordinated fintech payment integrations, daily player analytics, and operational documentation across live mobile game titles.",
     responsibilities: [
       "Coordinated fintech payment gateway integrations with ShopeePay and DANA alongside server reconciliation.",
-      "Analyzed daily transactions, player spending behavior, and retention metrics to inform live-ops events and campaigns.",
-      "Collaborated with cross-functional teams on product launches and promotional campaigns.",
-      "Authored player user guides, server runbooks, and internal Standard Operating Procedures (SOPs).",
+      "Analyzed daily transaction behavior and retention metrics to support live-ops campaigns and product decisions.",
+      "Authored player user guides, API runbooks, and internal Standard Operating Procedures (SOPs).",
     ],
     achievements: [
       "Contributed to 25% revenue growth through customer behavior and technical requirements analysis.",
       "Supported the launch of Idle Dynasty, Google Play Store Awards 2021 winner.",
     ],
-    tags: [
-      "Fintech Integration",
-      "ShopeePay",
-      "DANA",
-      "User Analytics",
-      "Technical Docs",
-    ],
+    tags: ["Fintech Integration", "ShopeePay", "DANA", "User Analytics", "SOPs"],
   },
   {
     id: "glints-software-trainee",
@@ -119,14 +67,44 @@ export const experiences: ExperienceItem[] = [
     current: false,
     employmentType: "Full-Time",
     summary:
-      "Built and tested Node.js backend services inside an Agile Scrum engineering team.",
+      "Engineered and tested Node.js backend services inside an Agile Scrum engineering team.",
     responsibilities: [
-      "Engineered backend RESTful APIs using Node.js and Express in Agile (Scrum) sprints.",
+      "Built backend RESTful APIs using Node.js and Express across Agile (Scrum) sprints.",
       "Wrote automated unit tests, debugged endpoints, and participated in peer code reviews with senior engineers.",
-      "Optimized relational database queries and verified endpoint reliability before staging deployments.",
+      "Optimized relational database queries and verified endpoint stability prior to staging releases.",
     ],
     achievements: [],
     tags: ["Node.js", "Express", "REST APIs", "Unit Testing", "Agile / Scrum"],
+  },
+
+  // 1 Consolidated Freelance Track (since Feb 2023)
+  {
+    id: "freelance-consulting-training",
+    organization: "Independent Consulting, Training & Mentorship",
+    role: "Freelance IT Consultant, Technical Trainer & Mentor",
+    start: "Feb 2023",
+    end: "Present",
+    current: true,
+    employmentType: "Freelance",
+    summary:
+      "Parallel independent practice advising MSMEs and agencies on software/data workflows while mentoring learners in Python, SQL, and applied analytics.",
+    responsibilities: [
+      "Consult with MSMEs, startups, and students to scope digital solutions and compare cost, security, and maintenance trade-offs.",
+      "Build data automation workflows, web portals, and executive pitch decks for product validation and strategy.",
+      "Mentor learners in Python, SQL, and Data Analysis through Belajarlagi and ITSTEP Academy.",
+      "Deliver practical workshops and guest sessions for universities and institutional cohorts.",
+    ],
+    achievements: [
+      "Mentored 100+ participants across Belajarlagi and ITSTEP Academy on real-world Python and SQL projects.",
+    ],
+    tags: [
+      "IT Consulting",
+      "Python & SQL",
+      "Data Automation",
+      "Custom Decks",
+      "Belajarlagi",
+      "ITSTEP Academy",
+    ],
   },
 ];
 
@@ -158,35 +136,19 @@ export const education: Education[] = [
 
 export const certifications: Certification[] = [
   {
-    id: "fortinet-cybersecurity-fundamentals",
-    title: "Fortinet Certified Fundamentals in Cybersecurity",
-    issuer: "Fortinet Training Institute",
-    date: "Aug 2025",
-    credentialId: "2898741129BS",
-  },
-  {
-    id: "fortinet-certified-associate",
-    title: "Fortinet Certified Associate (FCA)",
-    issuer: "IBM SkillsBuild · Fortinet",
-    date: "Aug 2025",
-    credentialId: "PLAN-3B9FFEDE788B",
-  },
-  {
-    id: "hackerrank-sql-advanced",
-    title: "SQL (Advanced)",
-    issuer: "HackerRank",
-    date: "Sep 2024",
-    credentialId: "8681805399c9",
-    verifyUrl: "https://www.hackerrank.com/certificates/8681805399c9",
-  },
-  {
     id: "fcc-machine-learning-python",
     title: "Machine Learning with Python",
     issuer: "freeCodeCamp",
-    date: "2024",
+    date: "Dec 2024",
     credentialId: "bayusedana26",
     verifyUrl:
       "https://www.freecodecamp.org/certification/bayusedana26/machine-learning-with-python-v7",
+    image: {
+      src: "/images/certificates/fcc-machine-learning.webp",
+      width: 1400,
+      height: 790,
+      alt: "freeCodeCamp Machine Learning with Python Developer Certification awarded to Bayu Sedana",
+    },
   },
   {
     id: "fcc-data-analysis-python",
@@ -196,5 +158,51 @@ export const certifications: Certification[] = [
     credentialId: "bayusedana26",
     verifyUrl:
       "https://www.freecodecamp.org/certification/bayusedana26/data-analysis-with-python-v7",
+    image: {
+      src: "/images/certificates/fcc-data-analysis.webp",
+      width: 1400,
+      height: 790,
+      alt: "freeCodeCamp Data Analysis with Python Developer Certification awarded to Bayu Sedana",
+    },
+  },
+  {
+    id: "hackerrank-sql-advanced",
+    title: "SQL (Advanced)",
+    issuer: "HackerRank",
+    date: "Sep 2024",
+    credentialId: "8681805399c9",
+    verifyUrl: "https://www.hackerrank.com/certificates/8681805399c9",
+    image: {
+      src: "/images/certificates/hackerrank-sql-advanced.webp",
+      width: 1146,
+      height: 600,
+      alt: "HackerRank SQL Advanced certificate awarded to Bayu Sedana",
+    },
+  },
+  {
+    id: "fortinet-cybersecurity-fundamentals",
+    title: "Fortinet Certified Fundamentals in Cybersecurity",
+    issuer: "Fortinet Training Institute",
+    date: "Aug 2025",
+    credentialId: "2898741129BS",
+    image: {
+      src: "/images/certificates/fortinet-fundamentals.webp",
+      width: 1200,
+      height: 848,
+      alt: "Fortinet Certified Fundamentals in Cybersecurity certificate awarded to Bayu Sedana",
+    },
+  },
+  {
+    id: "fortinet-certified-associate",
+    title: "Fortinet Certified Associate (FCA)",
+    issuer: "IBM SkillsBuild · Fortinet",
+    date: "Aug 2025",
+    credentialId: "PLAN-3B9FFEDE788B",
+    image: {
+      src: "/images/certificates/fortinet-fca.webp",
+      width: 1200,
+      height: 848,
+      alt: "Fortinet Certified Associate cybersecurity certificate awarded to Bayu Sedana",
+    },
   },
 ];

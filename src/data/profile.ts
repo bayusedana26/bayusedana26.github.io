@@ -23,27 +23,24 @@ export const profile: Profile = {
     statement:
       "I work at the intersection of software engineering, product development, and artificial intelligence.",
     approach:
-      "My approach is simple: understand the problem first, choose the right technology, and build solutions that create meaningful impact.",
+      "Understand the problem first, pick the right technology, and ship practical solutions.",
     summary:
-      "Working in technology since 2021 across backend software engineering, business support, independent consulting, and technical training. Currently an Instructor and Assessor at Asosiasi AI Indonesia, helping organizations, universities, and working professionals put data and AI tools to practical use.",
+      "Since 2021, I have worked across backend engineering, product support, technical consulting, and applied AI instruction at Asosiasi AI Indonesia.",
     pillars: [
       {
         number: "01",
         title: "Software Engineering",
-        detail:
-          "Developing backend REST APIs, web applications, database queries, and payment or system integrations with Node.js, Python, and SQL.",
+        detail: "Backend APIs, web apps, SQL/NoSQL, and payment integrations.",
       },
       {
         number: "02",
         title: "Product & Problem Solving",
-        detail:
-          "Working with stakeholders, MSMEs, and cross-functional teams to analyze business requirements, weigh technical trade-offs, and deliver usable products.",
+        detail: "Scoping requirements, weighing trade-offs, and shipping usable tools.",
       },
       {
         number: "03",
-        title: "Applied Artificial Intelligence",
-        detail:
-          "Building practical machine learning, computer vision, and generative AI workflows alongside hands-on training and competency assessment.",
+        title: "Applied AI",
+        detail: "Machine learning, computer vision, generative AI, and hands-on training.",
       },
     ],
   },

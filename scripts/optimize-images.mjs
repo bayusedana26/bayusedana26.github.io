@@ -115,12 +115,55 @@ const webpManifest = [
     out: `public/images/gallery/dana-pensiun-0${n}.webp`,
     maxWidth: 1600,
   })),
+
+  // Certificates
+  {
+    in: "public/assets/certificates/Fortinet Cybersecurity Fundamentals.pdf.png",
+    out: "public/images/certificates/fortinet-fundamentals.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/certificates/FCA.pdf.png",
+    out: "public/images/certificates/fortinet-fca.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/certificates/hackerrank_sql_advanced.png",
+    out: "public/images/certificates/hackerrank-sql-advanced.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/certificates/fcc_machine_learning.png",
+    out: "public/images/certificates/fcc-machine-learning.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/certificates/fcc_data_analysis.png",
+    out: "public/images/certificates/fcc-data-analysis.webp",
+    maxWidth: 1400,
+  },
 ];
 
 const logoWebpManifest = [
   {
     in: "public/assets/logos/bank-indonesia-full.png",
     out: "public/images/organizations/bank-indonesia.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/bank-indonesia-icon.png",
+    out: "public/images/organizations/bank-indonesia-icon.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/belajarlagi.png",
+    out: "public/images/organizations/belajarlagi.webp",
+    maxHeight: 160,
+    trim: true,
+  },
+  {
+    in: "public/assets/logos/itstep-academy.png",
+    out: "public/images/organizations/itstep-academy.webp",
     maxHeight: 160,
   },
   {
@@ -214,8 +257,11 @@ async function run() {
     const dest = path.join(ROOT, item.out);
     await ensureDir(dest);
 
-    const info = await sharp(src)
-      .rotate()
+    let pipeline = sharp(src).rotate();
+    if (item.trim) {
+      pipeline = pipeline.trim();
+    }
+    const info = await pipeline
       .resize({ height: item.maxHeight, withoutEnlargement: true })
       .webp({ quality: 85, alphaQuality: 100 })
       .toFile(dest);

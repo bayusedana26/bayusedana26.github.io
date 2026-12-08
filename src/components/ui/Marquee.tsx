@@ -14,6 +14,8 @@ export interface MarqueeProps {
 const OPTICAL_LOGO_HEIGHT: Record<string, string> = {
   indofun: "h-11 sm:h-12 max-w-[140px]",
   glints: "h-9 sm:h-11 max-w-[145px]",
+  belajarlagi: "h-7 sm:h-8 max-w-[165px]",
+  "itstep-academy": "h-9 sm:h-10 max-w-[100px] rounded",
   "bank-indonesia": "h-7 sm:h-9 max-w-[185px]",
   "asosiasi-ai-indonesia": "h-8 sm:h-10 max-w-[180px]",
   "binus-university": "h-9 sm:h-11 max-w-[155px]",

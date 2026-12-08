@@ -54,7 +54,8 @@ export type Partner = {
   relationship: PartnerRelationship;
   context: string;
   logo?: ImageAsset;
-  needsVerification?: boolean;
+  iconLogo?: ImageAsset;
+  featuredTop?: boolean;
 };
 
 export type ExpertiseItem = {
@@ -73,6 +74,7 @@ export type ExpertiseGroup = {
 export type ToolItem = {
   name: string;
   icon?: string;
+  group: "engineering" | "ai-data";
 };
 
 export type ProjectCategory =
@@ -117,7 +119,7 @@ export type ExperienceItem = {
   start: string;
   end: string;
   current: boolean;
-  employmentType: string;
+  employmentType: "Full-Time" | "Freelance";
   summary: string;
   responsibilities: string[];
   achievements: string[];
@@ -140,6 +142,7 @@ export type Certification = {
   date: string;
   credentialId?: string;
   verifyUrl?: string;
+  image: ImageAsset;
 };
 
 export type GalleryItem = {

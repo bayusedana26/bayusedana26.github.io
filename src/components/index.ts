@@ -4,6 +4,7 @@ export {
   BackToTop,
   BrandIcon,
   Button,
+  CertificateModal,
   CopyEmailButton,
   InstitutionalLogo,
   Lightbox,
@@ -13,12 +14,13 @@ export {
   Reveal,
   SectionHeading,
   TextMark,
+  ToolIcon,
+  ToolsMarquee,
 } from "./ui";
 export {
-  About,
+  AboutExpertise,
   Contact,
   Experience,
-  Expertise,
   Gallery,
   Hero,
   Partners,

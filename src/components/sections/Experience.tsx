@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
+import Image from "next/image";
 import {
   m,
   useInView,
@@ -8,7 +9,8 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Briefcase, ExternalLink, GraduationCap } from "lucide-react";
+import { Briefcase, ExternalLink, Maximize2 } from "lucide-react";
+import { CertificateModal } from "@/components/ui/CertificateModal";
 import { InstitutionalLogo } from "@/components/ui/InstitutionalLogo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,50 +32,34 @@ function TimelineEntry({
 }) {
   const entryRef = useRef<HTMLLIElement>(null);
   const isInFocus = useInView(entryRef, { margin: "-35% 0px -35% 0px" });
-  const isTrainer = item.id.includes("trainer");
 
   return (
     <li ref={entryRef} className="relative">
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -left-[31px] sm:-left-[39px] top-2.5 w-3.5 h-3.5 rounded-full border-2 border-brand-royal transition-all duration-300",
-          isInFocus || item.current
-            ? "bg-brand-royal"
-            : "bg-white",
+          "absolute -left-[31px] sm:-left-[39px] top-3 w-3.5 h-3.5 rounded-full border-2 border-brand-royal transition-all duration-300",
+          isInFocus || item.current ? "bg-brand-royal" : "bg-white",
           isInFocus && "scale-110 ring-4 ring-brand-royal/20"
         )}
       />
 
-      <Reveal delay={index * 0.04}>
+      <Reveal delay={index * 0.05}>
         <article
           className={cn(
-            "rounded-xl bg-brand-paper border p-6 sm:p-8 space-y-5 transition-colors duration-300",
-            isInFocus ? "border-brand-royal/40" : "border-slate-200"
+            "rounded-xl bg-[#F8FAFD] border p-6 sm:p-7 space-y-4 transition-colors duration-300",
+            isInFocus ? "border-brand-royal/45 bg-white shadow-sm" : "border-slate-200"
           )}
         >
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="flex items-start gap-4">
-              {item.logo ? (
-                <InstitutionalLogo
-                  src={item.logo.src}
-                  alt={item.organization}
-                  width={item.logo.width}
-                  height={item.logo.height}
-                  className="w-12 h-12 p-1.5"
-                />
-              ) : (
-                <div
-                  aria-hidden="true"
-                  className="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-brand-royal shrink-0"
-                >
-                  {isTrainer ? (
-                    <GraduationCap className="w-5 h-5" />
-                  ) : (
-                    <Briefcase className="w-5 h-5" />
-                  )}
-                </div>
-              )}
+              <InstitutionalLogo
+                src={item.logo?.src}
+                alt={item.organization}
+                width={item.logo?.width ?? 48}
+                height={item.logo?.height ?? 48}
+                className="w-12 h-12 p-1.5"
+              />
 
               <div className="min-w-0">
                 <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-brand-navy leading-snug">
@@ -85,11 +71,11 @@ function TimelineEntry({
               </div>
             </div>
 
-            <div className="flex flex-wrap sm:flex-col sm:items-end gap-2 shrink-0 text-xs">
+            <div className="flex flex-wrap sm:flex-col sm:items-end gap-1.5 shrink-0 text-xs">
               <span className="font-display font-semibold text-brand-navy whitespace-nowrap">
                 {item.start} - {item.end}
               </span>
-              <span className="rounded border border-slate-300 bg-white px-2.5 py-0.5 font-medium text-slate-700">
+              <span className="rounded bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 font-semibold text-brand-royal">
                 {item.employmentType}
               </span>
             </div>
@@ -99,18 +85,18 @@ function TimelineEntry({
             {item.summary}
           </p>
 
-          <ul className="space-y-2 text-sm text-slate-600 leading-relaxed list-disc pl-5 marker:text-brand-royal">
+          <ul className="space-y-1.5 text-sm text-slate-600 leading-relaxed list-disc pl-5 marker:text-brand-royal">
             {item.responsibilities.map((point) => (
               <li key={point}>{point}</li>
             ))}
           </ul>
 
           {item.achievements.length > 0 && (
-            <div className="pt-4 border-t border-slate-200 space-y-2">
+            <div className="pt-3.5 border-t border-slate-200 space-y-1.5">
               <p className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-brand-navy">
                 Highlights
               </p>
-              <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-brand-navy">
+              <ul className="space-y-1 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-brand-navy">
                 {item.achievements.map((achievement) => (
                   <li key={achievement}>{achievement}</li>
                 ))}
@@ -121,7 +107,7 @@ function TimelineEntry({
           {item.tags.length > 0 && (
             <ul
               aria-label="Relevant skills and tools"
-              className="flex flex-wrap gap-2 pt-1"
+              className="flex flex-wrap gap-1.5 pt-1"
             >
               {item.tags.map((tag) => (
                 <li
@@ -147,6 +133,12 @@ export function Experience({
   const listRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
+  const [activeCertIndex, setActiveCertIndex] = useState<number | null>(null);
+  const certTriggerRef = useRef<HTMLElement | null>(null);
+
+  const formalRoles = experiences.filter((e) => e.employmentType === "Full-Time");
+  const freelanceRole = experiences.find((e) => e.employmentType === "Freelance");
+
   const { scrollYProgress } = useScroll({
     target: listRef,
     offset: ["start 70%", "end 60%"],
@@ -154,51 +146,168 @@ export function Experience({
 
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  const openCert = (index: number, trigger: HTMLElement) => {
+    certTriggerRef.current = trigger;
+    setActiveCertIndex(index);
+  };
+
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="py-16 sm:py-24 lg:py-28 bg-white border-y border-slate-200"
+      className="py-16 sm:py-24 lg:py-28 bg-white"
     >
       <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-6">
             <SectionHeading
               headingId="experience-heading"
               eyebrow="Professional Experience"
               title="The journey so far."
               uppercaseTitle
-              intro="In-house engineering, business analytics, independent IT consulting, and applied AI training."
+              intro="Three official full-time roles alongside an active freelance consulting and mentoring track since 2023."
             />
+
+            <div className="rounded-xl bg-[#F1F5FA] border border-slate-200/90 p-5 space-y-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-display font-bold uppercase tracking-[0.12em] text-brand-navy">
+                  Career Track
+                </span>
+                <span className="font-medium text-slate-600">Since 2021</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 pt-1">
+                <div className="rounded-lg bg-white border border-slate-200 p-3">
+                  <p className="font-display text-2xl font-bold text-brand-navy">
+                    {formalRoles.length}
+                  </p>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Official Roles
+                  </p>
+                </div>
+                <div className="rounded-lg bg-white border border-slate-200 p-3">
+                  <p className="font-display text-2xl font-bold text-brand-royal">
+                    2023+
+                  </p>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Freelance Practice
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div ref={listRef} className="lg:col-span-8 relative pl-9 sm:pl-12">
-            <div
-              aria-hidden="true"
-              className="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-0.5 bg-slate-200"
-            />
-            <m.div
-              aria-hidden="true"
-              style={{
-                scaleY: prefersReducedMotion ? 1 : scaleY,
-                transformOrigin: "top",
-              }}
-              className="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-0.5 bg-brand-royal"
-            />
+          <div className="lg:col-span-8 space-y-10">
+            <div>
+              <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-600 mb-5">
+                Official Full-Time Roles
+              </p>
 
-            <ol className="space-y-10 sm:space-y-12">
-              {experiences.map((item, index) => (
-                <TimelineEntry key={item.id} item={item} index={index} />
-              ))}
-            </ol>
+              <div ref={listRef} className="relative pl-9 sm:pl-12">
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-0.5 bg-slate-200"
+                />
+                <m.div
+                  aria-hidden="true"
+                  style={{
+                    scaleY: prefersReducedMotion ? 1 : scaleY,
+                    transformOrigin: "top",
+                  }}
+                  className="absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-0.5 bg-brand-royal"
+                />
+
+                <ol className="space-y-8">
+                  {formalRoles.map((item, index) => (
+                    <TimelineEntry key={item.id} item={item} index={index} />
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            {freelanceRole && (
+              <Reveal>
+                <div className="rounded-xl bg-brand-navy text-white overflow-hidden shadow-sm">
+                  <div
+                    aria-hidden="true"
+                    className="h-1 w-full bg-gradient-to-r from-brand-royal to-brand-electric"
+                  />
+                  <div className="p-6 sm:p-8 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                      <div className="flex items-start gap-4">
+                        <div
+                          aria-hidden="true"
+                          className="w-12 h-12 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-brand-electric shrink-0"
+                        >
+                          <Briefcase className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-electric">
+                            Parallel Independent Track
+                          </p>
+                          <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-white mt-1 leading-snug">
+                            {freelanceRole.role}
+                          </h3>
+                          <p className="text-sm text-slate-300 mt-0.5">
+                            {freelanceRole.organization}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap sm:flex-col sm:items-end gap-1.5 shrink-0 text-xs">
+                        <span className="font-display font-semibold text-white whitespace-nowrap">
+                          {freelanceRole.start} - {freelanceRole.end}
+                        </span>
+                        <span className="rounded bg-white/10 border border-white/20 px-2.5 py-0.5 font-medium text-brand-electric">
+                          {freelanceRole.employmentType}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed">
+                      {freelanceRole.summary}
+                    </p>
+
+                    <ul className="space-y-1.5 text-sm text-slate-300 leading-relaxed list-disc pl-5 marker:text-brand-electric">
+                      {freelanceRole.responsibilities.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+
+                    {freelanceRole.achievements.length > 0 && (
+                      <div className="pt-3.5 border-t border-white/15">
+                        <ul className="space-y-1 text-sm text-white leading-relaxed list-disc pl-5 marker:text-brand-electric">
+                          {freelanceRole.achievements.map((achievement) => (
+                            <li key={achievement}>{achievement}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <ul
+                      aria-label="Freelance focus areas"
+                      className="flex flex-wrap gap-1.5 pt-1"
+                    >
+                      {freelanceRole.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-slate-200"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
+            )}
           </div>
         </div>
 
         <div
           id="credentials"
-          className="mt-16 sm:mt-20 pt-14 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14"
+          className="mt-16 sm:mt-20 pt-14 border-t border-slate-200 space-y-12"
         >
-          <div className="lg:col-span-5 space-y-6">
+          <div className="space-y-5">
             <div>
               <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
                 Academic Background
@@ -208,18 +317,18 @@ export function Experience({
               </h3>
             </div>
 
-            <ul className="space-y-4">
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {education.map((edu) => (
                 <li
                   key={edu.id}
-                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-brand-paper p-5"
+                  className="flex items-start gap-4 rounded-xl border border-slate-200 bg-[#F8FAFD] p-5"
                 >
                   <InstitutionalLogo
                     src={edu.logo?.src}
                     alt={edu.institution}
                     width={edu.logo?.width}
                     height={edu.logo?.height}
-                    className="w-11 h-11 p-1.5"
+                    className="w-12 h-12 p-1.5"
                   />
                   <div className="min-w-0 space-y-1">
                     <p className="font-display text-base font-bold text-brand-navy leading-snug">
@@ -236,55 +345,95 @@ export function Experience({
             </ul>
           </div>
 
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
-                Verified Learning
+          <div className="rounded-2xl bg-[#F1F5FA] border border-slate-200/90 p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
+                  Verified Credentials
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-brand-navy mt-1">
+                  Certifications
+                </h3>
+              </div>
+              <p className="text-sm text-slate-600">
+                Click any certificate to inspect the full scan and credential details.
               </p>
-              <h3 className="font-display text-2xl font-bold tracking-tight text-brand-navy mt-1">
-                Certifications
-              </h3>
             </div>
 
-            <ul className="divide-y divide-slate-200 border-y border-slate-200">
-              {certifications.map((cert) => (
-                <li
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {certifications.map((cert, index) => (
+                <article
                   key={cert.id}
-                  className="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                  className="group rounded-xl bg-white border border-slate-200 overflow-hidden shadow-2xs hover:border-brand-royal/50 hover:shadow-md transition-all duration-300 flex flex-col"
                 >
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="font-display text-base font-semibold text-brand-navy">
-                      {cert.title}
-                    </p>
-                    <p className="text-sm text-slate-600">
-                      {cert.issuer} · {cert.date}
-                    </p>
-                  </div>
-
-                  {cert.verifyUrl ? (
-                    <a
-                      href={cert.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Verify ${cert.title} credential`}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-md border border-slate-300 bg-white text-sm font-medium text-brand-navy hover:border-brand-navy transition-colors shrink-0 self-start sm:self-center"
-                    >
-                      <span>Verify</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    cert.credentialId && (
-                      <span className="text-xs font-medium text-slate-600 shrink-0">
-                        ID: {cert.credentialId}
+                  <button
+                    type="button"
+                    onClick={(event) => openCert(index, event.currentTarget)}
+                    aria-label={`Inspect certificate: ${cert.title}`}
+                    className="relative block w-full bg-slate-100 p-2.5 border-b border-slate-200 text-left overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-royal"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-slate-200/90 bg-white">
+                      <Image
+                        src={cert.image.src}
+                        alt={cert.image.alt ?? cert.title}
+                        width={cert.image.width}
+                        height={cert.image.height}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 94vw"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-brand-navy/90 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 group-hover:opacity-100 transition-opacity"
+                      >
+                        <Maximize2 className="w-3 h-3" />
+                        <span>View</span>
                       </span>
-                    )
-                  )}
-                </li>
+                    </div>
+                  </button>
+
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-brand-royal">
+                        {cert.issuer}
+                      </p>
+                      <h4 className="font-display text-base font-bold text-brand-navy leading-snug mt-1">
+                        {cert.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 mt-1">
+                        Issued {cert.date}
+                        {cert.credentialId ? ` · ID ${cert.credentialId}` : ""}
+                      </p>
+                    </div>
+
+                    {cert.verifyUrl && (
+                      <div className="pt-2 border-t border-slate-100">
+                        <a
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open official verification for ${cert.title}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-royal hover:text-brand-navy transition-colors"
+                        >
+                          <span>Official verification link</span>
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>
+
+      <CertificateModal
+        items={certifications}
+        activeIndex={activeCertIndex}
+        onClose={() => setActiveCertIndex(null)}
+        onNavigate={(nextIndex) => setActiveCertIndex(nextIndex)}
+        returnFocusTo={certTriggerRef.current}
+      />
     </section>
   );
 }

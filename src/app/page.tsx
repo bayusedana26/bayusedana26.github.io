@@ -1,9 +1,8 @@
 import React from "react";
 import {
-  About,
+  AboutExpertise,
   Contact,
   Experience,
-  Expertise,
   Gallery,
   Hero,
   Partners,
@@ -36,8 +35,11 @@ export default function HomePage() {
     <>
       <Hero profile={profile} />
       <Partners partners={partners} />
-      <About profile={profile} />
-      <Expertise groups={expertiseGroups} tools={tools} />
+      <AboutExpertise
+        profile={profile}
+        groups={expertiseGroups}
+        tools={tools}
+      />
       <Work projects={projects} />
       <Experience
         experiences={experiences}

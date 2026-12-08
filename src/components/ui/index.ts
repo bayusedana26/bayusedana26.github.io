@@ -1,6 +1,7 @@
 export { BackToTop } from "./BackToTop";
 export { BrandIcon } from "./BrandIcon";
 export { Button } from "./Button";
+export { CertificateModal } from "./CertificateModal";
 export { CopyEmailButton } from "./CopyEmailButton";
 export { InstitutionalLogo } from "./InstitutionalLogo";
 export { Lightbox } from "./Lightbox";
@@ -10,3 +11,5 @@ export { ProjectCard } from "./ProjectCard";
 export { Reveal } from "./Reveal";
 export { SectionHeading } from "./SectionHeading";
 export { TextMark } from "./TextMark";
+export { ToolIcon } from "./ToolIcon";
+export { ToolsMarquee } from "./ToolsMarquee";

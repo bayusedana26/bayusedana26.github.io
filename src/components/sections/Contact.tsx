@@ -36,8 +36,12 @@ export function Contact({ contacts }: ContactProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-brand-navy text-white py-20 sm:py-28 lg:py-32"
+      className="relative bg-brand-navy bg-[radial-gradient(ellipse_55%_60%_at_90%_14%,rgba(22,165,245,0.16),transparent_65%)] text-white py-20 sm:py-28 lg:py-32"
     >
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-royal via-brand-electric to-brand-royal"
+      />
       <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
         <Reveal className="max-w-3xl">
           <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-electric">

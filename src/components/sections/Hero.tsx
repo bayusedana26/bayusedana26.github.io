@@ -31,7 +31,7 @@ export function Hero({ profile }: HeroProps) {
     <section
       id="home"
       ref={heroRef}
-      className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-between pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-14"
+      className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-between pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-14 bg-[radial-gradient(ellipse_65%_55%_at_86%_18%,rgba(22,165,245,0.13),transparent_65%),radial-gradient(ellipse_50%_45%_at_8%_90%,rgba(8,102,198,0.08),transparent_60%)]"
     >
       <div className="max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 flex-1 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 xl:gap-x-12 items-start lg:items-center">

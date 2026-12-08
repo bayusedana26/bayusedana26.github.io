@@ -64,7 +64,7 @@ export function Work({ projects }: WorkProps) {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="py-20 sm:py-28 lg:py-32"
+      className="py-16 sm:py-24 lg:py-28 bg-[#EFF4FB] border-y border-slate-200/90"
     >
       <span id="projects" className="sr-only" aria-hidden="true" />
       <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
@@ -75,30 +75,30 @@ export function Work({ projects }: WorkProps) {
               eyebrow="Selected Work"
               title="Things I've built & explored."
               uppercaseTitle
-              intro="Public web applications, Python machine learning notebooks, BI dashboards, documentation portals, and AI workshops."
+              intro="Web apps, Python ML notebooks, BI dashboards, player guides, and AI workshops."
             />
           </Reveal>
 
           <Reveal delay={0.08} className="lg:max-w-sm space-y-2">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
-              <span className="inline-flex items-center gap-1.5 text-emerald-700">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 rounded bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-emerald-700">
                 <span
                   aria-hidden="true"
                   className="w-2 h-2 rounded-full bg-emerald-600"
                 />
-                <span>Publicly shareable ({publicCount})</span>
+                <span>Public ({publicCount})</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-red-700">
+              <span className="inline-flex items-center gap-1.5 rounded bg-red-50 border border-red-200 px-2.5 py-1 text-red-700">
                 <span
                   aria-hidden="true"
                   className="w-2 h-2 rounded-full bg-red-600"
                 />
                 <Lock className="w-3 h-3" aria-hidden="true" />
-                <span>NDA cover only ({ndaCount})</span>
+                <span>NDA Cover Only ({ndaCount})</span>
               </span>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Work under Non-Disclosure Agreements displays cover previews only; full public work can be opened directly.
+              Projects under NDA show cover previews only; public work opens directly.
             </p>
           </Reveal>
         </div>
@@ -199,10 +199,14 @@ export function Work({ projects }: WorkProps) {
         </div>
 
         {filteredProjects.length > 0 ? (
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => {
-                const isFeatured = index === 0 && filteredProjects.length > 1;
+                const isFeatured =
+                  index === 0 &&
+                  activeCategory === "All" &&
+                  accessFilter === "all" &&
+                  filteredProjects.length > 2;
                 return (
                   <m.div
                     key={project.id}
@@ -215,7 +219,7 @@ export function Work({ projects }: WorkProps) {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className={cn(
-                      isFeatured && "md:col-span-2 lg:col-span-2"
+                      isFeatured && "md:col-span-2 lg:col-span-3"
                     )}
                   >
                     <ProjectCard
@@ -237,7 +241,13 @@ export function Work({ projects }: WorkProps) {
               No projects match the current filter combination
             </p>
             <p className="text-sm text-slate-600 max-w-md mx-auto">
-              There are no {accessFilter === "nda" ? "NDA-restricted" : accessFilter === "public" ? "public" : ""} projects in &ldquo;{activeCategory}&rdquo;. Reset filters to browse all work.
+              There are no{" "}
+              {accessFilter === "nda"
+                ? "NDA-restricted"
+                : accessFilter === "public"
+                  ? "public"
+                  : ""}{" "}
+              projects in &ldquo;{activeCategory}&rdquo;. Reset filters to browse all work.
             </p>
             <button
               type="button"

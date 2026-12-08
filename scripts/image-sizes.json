@@ -204,10 +204,58 @@
     "bytes": 98722
   },
   {
+    "out": "/images/certificates/fortinet-fundamentals.webp",
+    "width": 1200,
+    "height": 848,
+    "bytes": 47288
+  },
+  {
+    "out": "/images/certificates/fortinet-fca.webp",
+    "width": 1200,
+    "height": 848,
+    "bytes": 25228
+  },
+  {
+    "out": "/images/certificates/hackerrank-sql-advanced.webp",
+    "width": 1146,
+    "height": 600,
+    "bytes": 64310
+  },
+  {
+    "out": "/images/certificates/fcc-machine-learning.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 62836
+  },
+  {
+    "out": "/images/certificates/fcc-data-analysis.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 62204
+  },
+  {
     "out": "/images/organizations/bank-indonesia.webp",
     "width": 505,
     "height": 160,
     "bytes": 22118
+  },
+  {
+    "out": "/images/organizations/bank-indonesia-icon.webp",
+    "width": 160,
+    "height": 160,
+    "bytes": 5582
+  },
+  {
+    "out": "/images/organizations/belajarlagi.webp",
+    "width": 586,
+    "height": 136,
+    "bytes": 5954
+  },
+  {
+    "out": "/images/organizations/itstep-academy.webp",
+    "width": 160,
+    "height": 160,
+    "bytes": 2590
   },
   {
     "out": "/images/organizations/asosiasi-ai.webp",

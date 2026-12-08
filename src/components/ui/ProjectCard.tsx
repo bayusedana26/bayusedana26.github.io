@@ -23,90 +23,103 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        "group h-full flex flex-col rounded-xl bg-white border overflow-hidden transition-colors duration-200",
+        "group h-full flex flex-col rounded-xl bg-white border shadow-xs overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-navy/[0.06]",
         isNda
-          ? "border-slate-200 hover:border-red-300"
-          : "border-slate-200 hover:border-brand-navy/45"
+          ? "border-slate-200/90 hover:border-red-300"
+          : "border-slate-200/90 hover:border-brand-royal/50",
+        featured && "lg:grid lg:grid-cols-12"
       )}
     >
       <div
         className={cn(
-          "relative w-full overflow-hidden bg-slate-100 border-b border-slate-200",
-          featured ? "aspect-[16/9]" : "aspect-[16/10]"
+          "bg-slate-100/90 p-3 sm:p-4 flex items-center justify-center",
+          featured
+            ? "lg:col-span-7 border-b lg:border-b-0 lg:border-r border-slate-200/80"
+            : "border-b border-slate-200/80"
         )}
       >
-        <Image
-          src={project.image.src}
-          alt={project.image.alt ?? project.title}
-          width={project.image.width}
-          height={project.image.height}
-          sizes={
-            featured
-              ? "(min-width: 1024px) 64vw, 100vw"
-              : "(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
-          }
-          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-        />
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-slate-900/5"
-        />
+          className={cn(
+            "relative w-full overflow-hidden rounded-lg border border-slate-200/90 bg-white",
+            featured ? "aspect-[16/10]" : "aspect-[16/10]"
+          )}
+        >
+          <Image
+            src={project.image.src}
+            alt={project.image.alt ?? project.title}
+            width={project.image.width}
+            height={project.image.height}
+            sizes={
+              featured
+                ? "(min-width: 1024px) 58vw, 100vw"
+                : "(min-width: 1024px) 31vw, (min-width: 768px) 47vw, 100vw"
+            }
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
       </div>
 
-      <div className="flex-1 flex flex-col p-6 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-display font-semibold uppercase tracking-[0.1em] text-brand-royal">
-            {project.category}
-          </span>
+      <div
+        className={cn(
+          "flex-1 flex flex-col p-5 sm:p-6",
+          featured && "lg:col-span-5 lg:p-7 xl:p-8 justify-between"
+        )}
+      >
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-display font-semibold uppercase tracking-[0.1em] text-brand-royal">
+              {project.category}
+            </span>
 
-          {isNda ? (
-            <span className="inline-flex items-center gap-1.5 rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700">
-              <span
-                aria-hidden="true"
-                className="w-2 h-2 rounded-full bg-red-600 shrink-0"
-              />
-              <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
-              <span>NDA · Cover Only</span>
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-              <span
-                aria-hidden="true"
-                className="w-2 h-2 rounded-full bg-emerald-600 shrink-0"
-              />
-              <span>Public · {project.typeLabel}</span>
-            </span>
-          )}
+            {isNda ? (
+              <span className="inline-flex items-center gap-1.5 rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700">
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full bg-red-600 shrink-0"
+                />
+                <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>NDA · Cover Only</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full bg-emerald-600 shrink-0"
+                />
+                <span>Public · {project.typeLabel}</span>
+              </span>
+            )}
+          </div>
+
+          <h3
+            className={cn(
+              "font-display font-bold tracking-tight text-brand-navy mt-3 leading-snug",
+              featured ? "text-xl sm:text-2xl" : "text-lg sm:text-[1.18rem]"
+            )}
+          >
+            {project.title}
+          </h3>
+
+          <p className="text-sm text-slate-600 leading-relaxed mt-2">
+            {project.description}
+          </p>
+
+          <ul
+            aria-label="Technologies used"
+            className="flex flex-wrap gap-1.5 mt-4"
+          >
+            {visibleTags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded border border-slate-200 bg-brand-paper px-2.5 py-1 text-xs font-medium text-slate-700"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <h3
-          className={cn(
-            "font-display font-bold tracking-tight text-brand-navy mt-3 leading-snug",
-            featured ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"
-          )}
-        >
-          {project.title}
-        </h3>
-
-        <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mt-2.5 flex-1">
-          {project.description}
-        </p>
-
-        <ul
-          aria-label="Technologies used"
-          className="flex flex-wrap gap-2 mt-5"
-        >
-          {visibleTags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded border border-slate-200 bg-brand-paper px-2.5 py-1 text-xs font-medium text-slate-700"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3">
+        <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-2.5">
           {project.caseStudy && (
             <Link
               href={`/work/${project.id}`}
@@ -149,7 +162,7 @@ export function ProjectCard({
           )}
 
           {isNda && !project.projectUrl && !project.caseStudy && (
-            <div className="flex flex-wrap items-center justify-between gap-3 w-full">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 w-full">
               {onPreviewNda ? (
                 <button
                   type="button"

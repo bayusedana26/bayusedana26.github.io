@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { m } from "framer-motion";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Maximize2 } from "lucide-react";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryItem } from "@/types";
@@ -13,9 +13,13 @@ export interface GalleryProps {
   items: GalleryItem[];
 }
 
-type GalleryGroup = "All" | "Bank Indonesia" | "Dana Pensiun" | "Universities & Public";
+type GalleryGroup =
+  | "All"
+  | "Bank Indonesia"
+  | "Dana Pensiun"
+  | "Universities & Public";
 
-const MOBILE_INITIAL_COUNT = 8;
+const INITIAL_VISIBLE = 12;
 
 function getGalleryGroup(item: GalleryItem): Exclude<GalleryGroup, "All"> {
   const org = (item.organization ?? "").toLowerCase();
@@ -26,7 +30,7 @@ function getGalleryGroup(item: GalleryItem): Exclude<GalleryGroup, "All"> {
 
 export function Gallery({ items }: GalleryProps) {
   const [activeGroup, setActiveGroup] = useState<GalleryGroup>("All");
-  const [showAllMobile, setShowAllMobile] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -53,6 +57,15 @@ export function Gallery({ items }: GalleryProps) {
     return items.filter((item) => getGalleryGroup(item) === activeGroup);
   }, [items, activeGroup]);
 
+  const visibleItems = useMemo(() => {
+    if (expanded || filteredItems.length <= INITIAL_VISIBLE) {
+      return filteredItems;
+    }
+    return filteredItems.slice(0, INITIAL_VISIBLE);
+  }, [filteredItems, expanded]);
+
+  const hasMore = filteredItems.length > INITIAL_VISIBLE;
+
   const openPhoto = (index: number, trigger: HTMLElement) => {
     triggerRef.current = trigger;
     setActiveIndex(index);
@@ -60,34 +73,37 @@ export function Gallery({ items }: GalleryProps) {
 
   const handleGroupChange = (group: GalleryGroup) => {
     setActiveGroup(group);
+    setExpanded(false);
     setActiveIndex(null);
   };
-
-  const canToggleMobile =
-    activeGroup === "All" && filteredItems.length > MOBILE_INITIAL_COUNT;
 
   return (
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="py-20 sm:py-28 lg:py-32"
+      className="py-16 sm:py-24 lg:py-28 bg-[#F1F5FA] border-t border-slate-200/90"
     >
       <span id="beyond" className="sr-only" aria-hidden="true" />
       <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
-        <SectionHeading
-          headingId="gallery-heading"
-          align="center"
-          eyebrow="Professional Activity"
-          title="Life in motion."
-          uppercaseTitle
-          intro="A collection of moments, experiences, collaborations, and everything in between."
-        />
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <SectionHeading
+            headingId="gallery-heading"
+            eyebrow="Professional Activity"
+            title="Life in motion."
+            uppercaseTitle
+            intro="A compact visual archive of workshops, speaking engagements, and collaborations. Hover to preview larger, click to inspect full screen."
+          />
+
+          <p className="text-xs font-medium text-slate-600 shrink-0">
+            Showing {visibleItems.length} of {filteredItems.length} moments
+          </p>
+        </div>
 
         {items.length > 0 && (
           <div
             role="group"
             aria-label="Filter gallery by institution group"
-            className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2"
+            className="mt-7 sm:mt-8 flex flex-wrap items-center gap-2"
           >
             {groups.map((group) => {
               const isSelected = activeGroup === group.key;
@@ -131,116 +147,78 @@ export function Gallery({ items }: GalleryProps) {
           </div>
         )}
 
-        {filteredItems.length > 0 ? (
+        {visibleItems.length > 0 ? (
           <>
-            <div className="mt-10 sm:mt-12 columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6">
-              {filteredItems.map((item, index) => {
-                const hasDimensions = Boolean(item.width && item.height);
-                const hiddenOnMobile =
-                  canToggleMobile &&
-                  !showAllMobile &&
-                  index >= MOBILE_INITIAL_COUNT;
-
-                return (
-                  <m.div
-                    key={`${activeGroup}-${item.id}`}
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true, amount: 0.12 }}
-                    transition={{
-                      duration: 0.75,
-                      ease: [0.22, 1, 0.36, 1],
-                      delay: (index % 3) * 0.06,
-                    }}
-                    className={cn(
-                      "break-inside-avoid mb-4 sm:mb-6",
-                      hiddenOnMobile && "hidden sm:block"
-                    )}
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-3.5">
+              {visibleItems.map((item, index) => (
+                <m.div
+                  key={`${activeGroup}-${item.id}`}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.55,
+                    ease: [0.22, 1, 0.36, 1],
+                    delay: (index % 6) * 0.04,
+                  }}
+                  className="relative hover:z-30 focus-within:z-30"
+                >
+                  <button
+                    type="button"
+                    onClick={(event) => openPhoto(index, event.currentTarget)}
+                    aria-label={`Open photo: ${item.caption ?? item.alt}`}
+                    className="group relative block w-full text-left rounded-lg overflow-hidden bg-white border border-slate-200/90 shadow-2xs transition-all duration-300 ease-out sm:hover:scale-[1.18] hover:shadow-2xl hover:shadow-brand-navy/25 hover:border-brand-royal focus-visible:scale-[1.08] motion-reduce:hover:scale-100 motion-reduce:focus-visible:scale-100"
                   >
-                    <button
-                      type="button"
-                      onClick={(event) => openPhoto(index, event.currentTarget)}
-                      aria-label={`Open photo: ${item.caption ?? item.alt}`}
-                      className="group block w-full text-left rounded-lg overflow-hidden bg-white border border-slate-200 hover:border-brand-navy/40 transition-colors"
-                    >
-                      {item.crop === "tall" ? (
-                        <div className="aspect-[3/4] w-full overflow-hidden bg-slate-100">
-                          <Image
-                            src={item.src}
-                            alt={item.alt}
-                            width={item.width ?? 1200}
-                            height={item.height ?? 900}
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      ) : item.crop === "square" ? (
-                        <div className="aspect-square w-full overflow-hidden bg-slate-100">
-                          <Image
-                            src={item.src}
-                            alt={item.alt}
-                            width={item.width ?? 1200}
-                            height={item.height ?? 1200}
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      ) : hasDimensions ? (
-                        <div className="w-full overflow-hidden bg-slate-100">
-                          <Image
-                            src={item.src}
-                            alt={item.alt}
-                            width={item.width}
-                            height={item.height}
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                            className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      ) : (
-                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                          <Image
-                            src={item.src}
-                            alt={item.alt}
-                            fill
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
-                        </div>
-                      )}
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        width={item.width ?? 1200}
+                        height={item.height ?? 900}
+                        sizes="(min-width: 1024px) 16vw, (min-width: 768px) 24vw, (min-width: 640px) 32vw, 48vw"
+                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1.5 right-1.5 inline-flex items-center justify-center w-6 h-6 rounded bg-brand-navy/85 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                      >
+                        <Maximize2 className="w-3 h-3" />
+                      </span>
+                    </div>
 
-                      {(item.organization || item.caption) && (
-                        <div className="px-3.5 py-3 bg-white border-t border-slate-100 flex items-baseline justify-between gap-3">
-                          <span className="text-xs font-medium text-brand-navy truncate">
-                            {item.organization ?? item.caption}
-                          </span>
-                          {item.location && (
-                            <span className="text-xs text-slate-500 shrink-0">
-                              {item.location}
-                            </span>
-                          )}
-                        </div>
+                    <div className="px-2.5 py-2 bg-white border-t border-slate-100">
+                      <p className="text-[11px] font-semibold text-brand-navy truncate leading-tight">
+                        {item.organization ?? item.caption}
+                      </p>
+                      {item.caption && (
+                        <p className="text-[10px] text-slate-600 truncate mt-0.5 leading-tight">
+                          {item.caption}
+                        </p>
                       )}
-                    </button>
-                  </m.div>
-                );
-              })}
+                    </div>
+                  </button>
+                </m.div>
+              ))}
             </div>
 
-            {canToggleMobile && (
-              <div className="mt-6 flex justify-center sm:hidden">
+            {hasMore && (
+              <div className="mt-8 flex justify-center">
                 <button
                   type="button"
-                  onClick={() => setShowAllMobile((v) => !v)}
-                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-md border border-brand-navy/60 bg-white text-brand-navy text-sm font-medium hover:border-brand-navy hover:bg-slate-50 transition-colors"
+                  onClick={() => setExpanded((v) => !v)}
+                  className="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-md border border-brand-navy/60 bg-white text-brand-navy text-sm font-medium hover:border-brand-navy hover:bg-slate-50 transition-colors shadow-2xs"
                 >
-                  {showAllMobile ? (
+                  {expanded ? (
                     <>
-                      <span>Show fewer moments</span>
+                      <span>Show compact view ({INITIAL_VISIBLE})</span>
                       <ChevronUp className="w-4 h-4" aria-hidden="true" />
                     </>
                   ) : (
                     <>
-                      <span>Show all {filteredItems.length} moments</span>
+                      <span>
+                        Show all {filteredItems.length} moments (+
+                        {filteredItems.length - INITIAL_VISIBLE} more)
+                      </span>
                       <ChevronDown className="w-4 h-4" aria-hidden="true" />
                     </>
                   )}
@@ -251,7 +229,7 @@ export function Gallery({ items }: GalleryProps) {
         ) : (
           <div
             role="status"
-            className="mt-12 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center"
+            className="mt-10 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center"
           >
             <p className="text-sm text-slate-600">
               No gallery documentation items have been added yet.

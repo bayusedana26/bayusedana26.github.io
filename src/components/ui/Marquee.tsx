@@ -29,6 +29,7 @@ function MarqueeItem({
             alt={decorative ? "" : partner.name}
             width={partner.logo.width}
             height={partner.logo.height}
+            loading="eager"
             className="h-8 sm:h-10 w-auto max-w-[155px] sm:max-w-[175px] object-contain grayscale opacity-65 transition duration-300 group-hover/item:grayscale-0 group-hover/item:opacity-100"
           />
         </div>

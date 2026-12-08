@@ -51,11 +51,11 @@ export function Expertise({ groups, tools }: ExpertiseProps) {
                     {aiGroup.summary}
                   </p>
 
-                  <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-6">
+                  <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
                     {aiItems.map((item) => (
                       <div
                         key={item.name}
-                        className="pt-4 border-t border-white/15 space-y-1.5"
+                        className="pt-5 border-t border-white/15 space-y-2"
                       >
                         <dt className="font-display text-base font-semibold text-white">
                           {item.name}
@@ -66,6 +66,15 @@ export function Expertise({ groups, tools }: ExpertiseProps) {
                       </div>
                     ))}
                   </dl>
+                </div>
+
+                <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-electric">
+                    Applied AI Instruction &amp; Assessment
+                  </p>
+                  <p className="text-sm text-slate-300 sm:text-right max-w-md">
+                    Instructor and BNSP competency assessor at Asosiasi AI Indonesia for corporate and university cohorts.
+                  </p>
                 </div>
               </div>
             </Reveal>

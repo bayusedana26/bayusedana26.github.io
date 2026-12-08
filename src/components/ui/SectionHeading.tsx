@@ -2,6 +2,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 export interface SectionHeadingProps {
+  headingId?: string;
   eyebrow?: string;
   title: string;
   intro?: string;
@@ -12,6 +13,7 @@ export interface SectionHeadingProps {
 }
 
 export function SectionHeading({
+  headingId,
   eyebrow,
   title,
   intro,
@@ -42,6 +44,7 @@ export function SectionHeading({
         </p>
       )}
       <h2
+        id={headingId}
         className={cn(
           "font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.08]",
           isDark ? "text-white" : "text-brand-navy",

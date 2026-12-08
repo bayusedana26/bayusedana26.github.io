@@ -1,0 +1,290 @@
+[
+  {
+    "out": "/images/profile/bayu-sedana.webp",
+    "width": 768,
+    "height": 1344,
+    "bytes": 22076
+  },
+  {
+    "out": "/images/projects/dashboard-jakarta.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 131150
+  },
+  {
+    "out": "/images/projects/colab-sentiment.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 79398
+  },
+  {
+    "out": "/images/projects/colab-detect-count.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 73914
+  },
+  {
+    "out": "/images/projects/colab-aerial.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 98672
+  },
+  {
+    "out": "/images/projects/tableau-vizzes.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 45674
+  },
+  {
+    "out": "/images/projects/house-of-pendowo.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 59352
+  },
+  {
+    "out": "/images/projects/shopeepay-june-2022.webp",
+    "width": 1200,
+    "height": 675,
+    "bytes": 19082
+  },
+  {
+    "out": "/images/projects/shopeepay-feb-2022.webp",
+    "width": 1200,
+    "height": 675,
+    "bytes": 22664
+  },
+  {
+    "out": "/images/projects/indofun-guides.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 127704
+  },
+  {
+    "out": "/images/projects/ashaedu-workshop.webp",
+    "width": 1400,
+    "height": 790,
+    "bytes": 87732
+  },
+  {
+    "out": "/images/gallery/bi-jatim-4794.webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 178102
+  },
+  {
+    "out": "/images/gallery/bi-jatim-6004.webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 169978
+  },
+  {
+    "out": "/images/gallery/bi-jatim-7368.webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 185480
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8044.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 140090
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8046.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 110366
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8048.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 127786
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8066.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 112530
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8067.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 109814
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8070.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 106734
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8076.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 107302
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8077.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 112270
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8078.webp",
+    "width": 1280,
+    "height": 960,
+    "bytes": 117122
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8091.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 125228
+  },
+  {
+    "out": "/images/gallery/bi-jatim-8141.webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 178778
+  },
+  {
+    "out": "/images/gallery/genbi-sulsel.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 51714
+  },
+  {
+    "out": "/images/gallery/binus-online-ml.webp",
+    "width": 1600,
+    "height": 843,
+    "bytes": 48900
+  },
+  {
+    "out": "/images/gallery/universitas-terbuka.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 154490
+  },
+  {
+    "out": "/images/gallery/untag-samarinda.webp",
+    "width": 1600,
+    "height": 834,
+    "bytes": 117410
+  },
+  {
+    "out": "/images/gallery/kuliah-umum-cloud-ai.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 115942
+  },
+  {
+    "out": "/images/gallery/dana-pensiun-01.webp",
+    "width": 1600,
+    "height": 2844,
+    "bytes": 252876
+  },
+  {
+    "out": "/images/gallery/dana-pensiun-02.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 135984
+  },
+  {
+    "out": "/images/gallery/dana-pensiun-03.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 130840
+  },
+  {
+    "out": "/images/gallery/dana-pensiun-04.webp",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 98722
+  },
+  {
+    "out": "/images/organizations/bank-indonesia.webp",
+    "width": 505,
+    "height": 160,
+    "bytes": 22118
+  },
+  {
+    "out": "/images/organizations/asosiasi-ai.webp",
+    "width": 626,
+    "height": 160,
+    "bytes": 30656
+  },
+  {
+    "out": "/images/organizations/asosiasi-ai-icon.webp",
+    "width": 160,
+    "height": 160,
+    "bytes": 7514
+  },
+  {
+    "out": "/images/organizations/glints.webp",
+    "width": 210,
+    "height": 160,
+    "bytes": 7314
+  },
+  {
+    "out": "/images/organizations/indofun.webp",
+    "width": 160,
+    "height": 160,
+    "bytes": 8120
+  },
+  {
+    "out": "/images/organizations/ashaedu.webp",
+    "width": 157,
+    "height": 160,
+    "bytes": 9266
+  },
+  {
+    "out": "/images/organizations/untag-samarinda.webp",
+    "width": 165,
+    "height": 160,
+    "bytes": 15576
+  },
+  {
+    "out": "/images/organizations/umy.webp",
+    "width": 163,
+    "height": 160,
+    "bytes": 15422
+  },
+  {
+    "out": "/images/organizations/binus.svg",
+    "width": 255,
+    "height": 152,
+    "bytes": 21731
+  },
+  {
+    "out": "/images/organizations/universitas-terbuka.svg",
+    "width": 300,
+    "height": 241,
+    "bytes": 21273
+  },
+  {
+    "out": "/images/organizations/trisakti.svg",
+    "width": 288,
+    "height": 253,
+    "bytes": 5394
+  },
+  {
+    "out": "/images/organizations/tni.svg",
+    "width": 300,
+    "height": 300,
+    "bytes": 91695
+  },
+  {
+    "out": "/images/organizations/usm.svg",
+    "width": 192,
+    "height": 204,
+    "bytes": 72542
+  },
+  {
+    "out": "/images/og/bayu-sedana-og.jpg",
+    "width": 1200,
+    "height": 630,
+    "bytes": 19880
+  }
+]

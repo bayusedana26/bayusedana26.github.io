@@ -1,0 +1,293 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+
+const ROOT = process.cwd();
+
+const webpManifest = [
+  // Profile
+  {
+    in: "public/assets/images/Bayu_CV.png",
+    out: "public/images/profile/bayu-sedana.webp",
+    maxWidth: 1000,
+  },
+
+  // Projects
+  {
+    in: "public/assets/projects/dashboard_jakarta.png",
+    out: "public/images/projects/dashboard-jakarta.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/colab_sentiment.png",
+    out: "public/images/projects/colab-sentiment.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/colab_detect_count.png",
+    out: "public/images/projects/colab-detect-count.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/colab_aerial.png",
+    out: "public/images/projects/colab-aerial.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/tableau_vizzes.png",
+    out: "public/images/projects/tableau-vizzes.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/house_of_pendowo.png",
+    out: "public/images/projects/house-of-pendowo.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/shopeepay_june2022.png",
+    out: "public/images/projects/shopeepay-june-2022.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/shopeepay_feb2022.png",
+    out: "public/images/projects/shopeepay-feb-2022.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/indofun_guides.png",
+    out: "public/images/projects/indofun-guides.webp",
+    maxWidth: 1400,
+  },
+  {
+    in: "public/assets/projects/ashaedu_workshop.png",
+    out: "public/images/projects/ashaedu-workshop.webp",
+    maxWidth: 1400,
+  },
+
+  // Gallery
+  ...[
+    ["IMG_4794.JPG", "4794"],
+    ["IMG_6004.JPG", "6004"],
+    ["IMG_7368.JPG", "7368"],
+    ["IMG_8044.JPG", "8044"],
+    ["IMG_8046.JPG", "8046"],
+    ["IMG_8048.JPG", "8048"],
+    ["IMG_8066.JPG", "8066"],
+    ["IMG_8067.JPG", "8067"],
+    ["IMG_8070.JPG", "8070"],
+    ["IMG_8076.JPG", "8076"],
+    ["IMG_8077.JPG", "8077"],
+    ["IMG_8078.JPG", "8078"],
+    ["IMG_8091.jpg", "8091"],
+    ["IMG_8141.JPG", "8141"],
+  ].map(([file, num]) => ({
+    in: `public/assets/gallery/Executive Training Bank Indonesia Jatim/${file}`,
+    out: `public/images/gallery/bi-jatim-${num}.webp`,
+    maxWidth: 1600,
+  })),
+  {
+    in: "public/assets/gallery/GEN BI Bank Indonesia Sulsel - Data Analyst BNSP.jpeg",
+    out: "public/images/gallery/genbi-sulsel.webp",
+    maxWidth: 1600,
+  },
+  {
+    in: "public/assets/gallery/Binus Online Learning Machine Learning.jpeg",
+    out: "public/images/gallery/binus-online-ml.webp",
+    maxWidth: 1600,
+  },
+  {
+    in: "public/assets/gallery/Universitas Terbuka/IMG_7673.jpg",
+    out: "public/images/gallery/universitas-terbuka.webp",
+    maxWidth: 1600,
+  },
+  {
+    in: "public/assets/gallery/Asesor UNTAG Samarinda.jpeg",
+    out: "public/images/gallery/untag-samarinda.webp",
+    maxWidth: 1600,
+  },
+  {
+    in: "public/assets/gallery/Kuliah Umum Cloud & AI.png",
+    out: "public/images/gallery/kuliah-umum-cloud-ai.webp",
+    maxWidth: 1600,
+  },
+  ...[1, 2, 3, 4].map((n) => ({
+    in: `public/assets/gallery/dana-pensiun/dana-pensiun-0${n}.jpg`,
+    out: `public/images/gallery/dana-pensiun-0${n}.webp`,
+    maxWidth: 1600,
+  })),
+];
+
+const logoWebpManifest = [
+  {
+    in: "public/assets/logos/bank-indonesia-full.png",
+    out: "public/images/organizations/bank-indonesia.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/asosiasi-ai.png",
+    out: "public/images/organizations/asosiasi-ai.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/asosiasi-ai-icon.png",
+    out: "public/images/organizations/asosiasi-ai-icon.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/glints.png",
+    out: "public/images/organizations/glints.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/indofun.png",
+    out: "public/images/organizations/indofun.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/ashaedu.png",
+    out: "public/images/organizations/ashaedu.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/untag-samarinda.png",
+    out: "public/images/organizations/untag-samarinda.webp",
+    maxHeight: 160,
+  },
+  {
+    in: "public/assets/logos/umy.png",
+    out: "public/images/organizations/umy.webp",
+    maxHeight: 160,
+  },
+];
+
+const logoSvgCopyManifest = [
+  {
+    in: "public/assets/logos/binus.svg",
+    out: "public/images/organizations/binus.svg",
+  },
+  {
+    in: "public/assets/logos/universitas-terbuka.svg",
+    out: "public/images/organizations/universitas-terbuka.svg",
+  },
+  {
+    in: "public/assets/logos/trisakti.svg",
+    out: "public/images/organizations/trisakti.svg",
+  },
+  {
+    in: "public/assets/logos/tni.svg",
+    out: "public/images/organizations/tni.svg",
+  },
+  {
+    in: "public/assets/logos/usm.svg",
+    out: "public/images/organizations/usm.svg",
+  },
+];
+
+async function ensureDir(filePath) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+}
+
+async function run() {
+  const results = [];
+
+  for (const item of webpManifest) {
+    const src = path.join(ROOT, item.in);
+    const dest = path.join(ROOT, item.out);
+    await ensureDir(dest);
+
+    const info = await sharp(src)
+      .rotate()
+      .resize({ width: item.maxWidth, withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(dest);
+
+    results.push({
+      out: item.out.replace(/^public/, ""),
+      width: info.width,
+      height: info.height,
+      bytes: info.size,
+    });
+  }
+
+  for (const item of logoWebpManifest) {
+    const src = path.join(ROOT, item.in);
+    const dest = path.join(ROOT, item.out);
+    await ensureDir(dest);
+
+    const info = await sharp(src)
+      .rotate()
+      .resize({ height: item.maxHeight, withoutEnlargement: true })
+      .webp({ quality: 85, alphaQuality: 100 })
+      .toFile(dest);
+
+    results.push({
+      out: item.out.replace(/^public/, ""),
+      width: info.width,
+      height: info.height,
+      bytes: info.size,
+    });
+  }
+
+  for (const item of logoSvgCopyManifest) {
+    const src = path.join(ROOT, item.in);
+    const dest = path.join(ROOT, item.out);
+    await ensureDir(dest);
+    await fs.copyFile(src, dest);
+    const stat = await fs.stat(dest);
+    const meta = await sharp(dest).metadata();
+
+    results.push({
+      out: item.out.replace(/^public/, ""),
+      width: meta.width ?? 160,
+      height: meta.height ?? 160,
+      bytes: stat.size,
+    });
+  }
+
+  // Open Graph card (1200x630): portrait placed on the right over Deep Navy canvas.
+  const ogDest = path.join(ROOT, "public/images/og/bayu-sedana-og.jpg");
+  await ensureDir(ogDest);
+  const portraitBuffer = await sharp(path.join(ROOT, "public/assets/images/Bayu_CV.png"))
+    .rotate()
+    .resize({ height: 630, withoutEnlargement: true })
+    .toBuffer({ resolveWithObject: true });
+
+  const portraitWidth = portraitBuffer.info.width;
+  const leftPad = Math.max(0, 1200 - portraitWidth);
+
+  const ogInfo = await sharp(portraitBuffer.data)
+    .flatten({ background: { r: 7, g: 29, b: 73 } })
+    .extend({
+      top: 0,
+      bottom: 0,
+      left: leftPad,
+      right: 0,
+      background: { r: 7, g: 29, b: 73, alpha: 1 },
+    })
+    .jpeg({ quality: 86, mozjpeg: true })
+    .toFile(ogDest);
+
+  results.push({
+    out: "/images/og/bayu-sedana-og.jpg",
+    width: ogInfo.width,
+    height: ogInfo.height,
+    bytes: ogInfo.size,
+  });
+
+  await fs.writeFile(
+    path.join(ROOT, "scripts/image-sizes.json"),
+    JSON.stringify(results, null, 2) + "\n",
+    "utf8"
+  );
+
+  for (const r of results) {
+    console.log(
+      `${r.out.padEnd(50)} ${String(r.width).padStart(5)}x${String(r.height).padEnd(5)} ${String(r.bytes).padStart(9)} B`
+    );
+  }
+}
+
+run().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

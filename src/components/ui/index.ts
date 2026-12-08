@@ -1,6 +1,7 @@
 export { BrandIcon } from "./BrandIcon";
 export { Button } from "./Button";
 export { InstitutionalLogo } from "./InstitutionalLogo";
+export { Lightbox } from "./Lightbox";
 export { Marquee } from "./Marquee";
 export { ProjectCard } from "./ProjectCard";
 export { Reveal } from "./Reveal";

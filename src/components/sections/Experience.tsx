@@ -155,9 +155,17 @@ export function Experience({
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="py-16 sm:py-24 lg:py-28 bg-white"
+      className="relative overflow-x-clip py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-[#FAFBFD] via-white to-[#F7FAFE]"
     >
-      <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_8%_14%,rgba(8,102,198,0.065),transparent_62%),radial-gradient(ellipse_48%_40%_at_92%_78%,rgba(22,165,245,0.075),transparent_62%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-y-0 right-0 w-[420px] bg-tech-dots opacity-70 [mask-image:radial-gradient(ellipse_85%_65%_at_85%_35%,black_18%,transparent_78%)]"
+      />
+      <div className="relative z-10 max-w-container mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-6">
             <SectionHeading
@@ -226,12 +234,16 @@ export function Experience({
 
             {freelanceRole && (
               <Reveal>
-                <div className="rounded-xl bg-brand-navy text-white overflow-hidden shadow-sm">
+                <div className="relative rounded-xl bg-brand-navy text-white overflow-hidden shadow-sm">
                   <div
                     aria-hidden="true"
-                    className="h-1 w-full bg-gradient-to-r from-brand-royal to-brand-electric"
+                    className="pointer-events-none select-none absolute inset-0 bg-tech-grid-dark [mask-image:radial-gradient(ellipse_80%_80%_at_90%_20%,black_18%,transparent_80%)]"
                   />
-                  <div className="p-6 sm:p-8 space-y-4">
+                  <div
+                    aria-hidden="true"
+                    className="relative z-10 h-1 w-full bg-gradient-to-r from-brand-royal to-brand-electric"
+                  />
+                  <div className="relative z-10 p-6 sm:p-8 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                       <div className="flex items-start gap-4">
                         <div

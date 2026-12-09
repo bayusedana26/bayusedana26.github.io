@@ -64,10 +64,14 @@ export function Work({ projects }: WorkProps) {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="py-16 sm:py-24 lg:py-28 bg-[#EFF4FB] border-y border-slate-200/90"
+      className="relative overflow-x-clip py-16 sm:py-24 lg:py-28 bg-[#ECF3FB] bg-[radial-gradient(ellipse_55%_45%_at_88%_10%,rgba(22,165,245,0.12),transparent_62%),radial-gradient(ellipse_50%_45%_at_6%_88%,rgba(8,102,198,0.08),transparent_62%)] border-y border-slate-200/90"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 bg-tech-grid [mask-image:radial-gradient(ellipse_90%_80%_at_50%_18%,black_16%,transparent_85%)]"
+      />
       <span id="projects" className="sr-only" aria-hidden="true" />
-      <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 max-w-container mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <Reveal>
             <SectionHeading

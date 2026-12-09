@@ -81,10 +81,14 @@ export function Gallery({ items }: GalleryProps) {
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="py-16 sm:py-24 lg:py-28 bg-[#F1F5FA] border-t border-slate-200/90"
+      className="relative overflow-x-clip py-16 sm:py-24 lg:py-28 bg-[#EDF3FA] bg-[radial-gradient(ellipse_55%_45%_at_12%_10%,rgba(22,165,245,0.11),transparent_62%),radial-gradient(ellipse_50%_45%_at_92%_88%,rgba(8,102,198,0.08),transparent_62%)] border-t border-slate-200/90"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 bg-tech-dots opacity-70 [mask-image:radial-gradient(ellipse_90%_80%_at_50%_45%,black_20%,transparent_88%)]"
+      />
       <span id="beyond" className="sr-only" aria-hidden="true" />
-      <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 max-w-container mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <SectionHeading
             headingId="gallery-heading"

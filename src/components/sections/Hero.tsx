@@ -32,11 +32,15 @@ export function Hero({ profile, partners }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative border-b border-slate-200/90 bg-[radial-gradient(ellipse_65%_55%_at_86%_14%,rgba(22,165,245,0.13),transparent_60%),radial-gradient(ellipse_50%_45%_at_8%_62%,rgba(8,102,198,0.08),transparent_58%)] lg:min-h-[min(calc(100svh-4rem),860px)] lg:flex lg:flex-col"
+      className="relative overflow-x-clip border-b border-slate-200/90 bg-brand-paper bg-[radial-gradient(ellipse_65%_55%_at_86%_14%,rgba(22,165,245,0.14),transparent_60%),radial-gradient(ellipse_50%_45%_at_8%_62%,rgba(8,102,198,0.09),transparent_58%)] lg:min-h-[min(calc(100svh-4rem),860px)] lg:flex lg:flex-col"
     >
       <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 bg-tech-grid [mask-image:radial-gradient(ellipse_80%_75%_at_52%_28%,black_32%,transparent_84%)]"
+      />
+      <div
         ref={heroTopRef}
-        className="max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 pt-6 pb-7 sm:pt-7 sm:pb-8 lg:py-3.5 xl:py-5 lg:flex-1 lg:flex lg:items-center"
+        className="relative z-10 max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 pt-6 pb-7 sm:pt-7 sm:pb-8 lg:py-3.5 xl:py-5 lg:flex-1 lg:flex lg:items-center"
       >
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-10 xl:gap-x-12 items-start lg:items-center">
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end space-y-2">
@@ -67,6 +71,10 @@ export function Hero({ profile, partners }: HeroProps) {
             className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 w-full"
           >
             <div className="relative mx-auto max-w-[300px] sm:max-w-[330px] lg:max-w-[272px] xl:max-w-[310px] lg:ml-auto lg:pr-3.5 lg:pb-3.5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none hidden lg:block absolute -top-5 -right-5 w-24 h-24 bg-tech-dots opacity-80"
+              />
               <m.div
                 aria-hidden="true"
                 initial={{ opacity: 0, x: -10, y: -10 }}

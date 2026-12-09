@@ -90,8 +90,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
   ];
 
   return (
-    <article className="py-12 sm:py-16 lg:py-20">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
+    <article className="relative overflow-x-clip py-12 sm:py-16 lg:py-20 bg-brand-paper bg-[radial-gradient(ellipse_60%_30%_at_85%_4%,rgba(22,165,245,0.12),transparent_65%),radial-gradient(ellipse_45%_25%_at_8%_16%,rgba(8,102,198,0.07),transparent_62%)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 top-0 h-[420px] bg-tech-grid [mask-image:radial-gradient(ellipse_85%_80%_at_50%_15%,black_20%,transparent_82%)]"
+      />
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
         <Link
           href="/#work"
           className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-brand-navy hover:text-brand-royal transition-colors"

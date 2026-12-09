@@ -109,7 +109,7 @@ export function PartnersDock({ partners }: PartnersDockProps) {
   return (
     <div
       aria-labelledby="partners-dock-heading"
-      className="bg-[#F1F5FA]/90 border-t border-slate-200/90 pt-3 pb-4 sm:pt-3.5 sm:pb-4"
+      className="relative z-10 bg-[#EFF4FB]/90 backdrop-blur-[2px] border-t border-slate-200/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] pt-3 pb-4 sm:pt-3.5 sm:pb-4"
     >
       <div className="space-y-0.5">
         <Marquee

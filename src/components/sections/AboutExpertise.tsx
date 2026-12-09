@@ -28,11 +28,19 @@ export function AboutExpertise({
     <section
       id="expertise"
       aria-labelledby="about-heading"
-      className="py-16 sm:py-24 lg:py-28 bg-white"
+      className="relative overflow-x-clip py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-[#FAFBFD] via-white to-[#F7FAFE]"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_12%_12%,rgba(8,102,198,0.06),transparent_62%),radial-gradient(ellipse_48%_40%_at_92%_82%,rgba(22,165,245,0.07),transparent_62%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute top-0 right-0 w-[440px] h-[340px] bg-tech-dots opacity-75 [mask-image:radial-gradient(ellipse_85%_85%_at_82%_18%,black_20%,transparent_75%)]"
+      />
       <span id="about" className="sr-only" aria-hidden="true" />
       <span id="skills" className="sr-only" aria-hidden="true" />
-      <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
+      <div className="relative z-10 max-w-container mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-12 border-b border-slate-200">
           <Reveal className="lg:col-span-7 space-y-3">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
@@ -60,12 +68,16 @@ export function AboutExpertise({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
             {aiGroup && (
               <Reveal className="lg:col-span-6 flex">
-                <div className="w-full rounded-xl bg-brand-navy text-white overflow-hidden flex flex-col justify-between shadow-sm">
+                <div className="relative w-full rounded-xl bg-brand-navy text-white overflow-hidden flex flex-col justify-between shadow-sm">
                   <div
                     aria-hidden="true"
-                    className="h-1 w-full bg-gradient-to-r from-brand-royal to-brand-electric"
+                    className="pointer-events-none select-none absolute inset-0 bg-tech-grid-dark [mask-image:radial-gradient(ellipse_85%_75%_at_85%_15%,black_15%,transparent_78%)]"
                   />
-                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+                  <div
+                    aria-hidden="true"
+                    className="relative z-10 h-1 w-full bg-gradient-to-r from-brand-royal to-brand-electric"
+                  />
+                  <div className="relative z-10 p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
                     <div>
                       <div className="flex items-center justify-between gap-3">
                         <span className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-electric">

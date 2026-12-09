@@ -161,6 +161,11 @@ export const partners: Partner[] = [
     relationship: "institutional-engagement",
     context: "AI & digital innovation session",
     featuredTop: false,
+    logo: {
+      src: "/images/organizations/universitas-ciputra.webp",
+      width: 188,
+      height: 160,
+    },
   },
   {
     id: "universitas-terbuka",

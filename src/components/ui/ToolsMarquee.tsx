@@ -18,6 +18,44 @@ function ToolRow({
 }) {
   const animClass =
     direction === "ltr" ? "animate-tools-ltr" : "animate-tools-rtl";
+  const copiesPerHalf = [0, 1] as const;
+
+  const renderHalf = (halfIndex: number) => (
+    <div
+      key={`half-${halfIndex}`}
+      aria-hidden={halfIndex > 0 ? true : undefined}
+      className={cn(
+        "flex shrink-0 items-center",
+        halfIndex > 0 && "motion-reduce:hidden"
+      )}
+    >
+      {copiesPerHalf.map((copyIndex) => {
+        const isPrimary = halfIndex === 0 && copyIndex === 0;
+        return (
+          <ul
+            key={`copy-${halfIndex}-${copyIndex}`}
+            aria-hidden={!isPrimary ? true : undefined}
+            className={cn(
+              "flex shrink-0 items-center gap-3 pr-3",
+              isPrimary
+                ? "motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pr-0"
+                : "motion-reduce:hidden"
+            )}
+          >
+            {items.map((tool) => (
+              <li
+                key={`${halfIndex}-${copyIndex}-${tool.name}`}
+                className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-brand-navy whitespace-nowrap shadow-2xs transition-colors hover:border-brand-royal/50"
+              >
+                {tool.icon && <ToolIcon name={tool.icon} size={18} />}
+                <span>{tool.name}</span>
+              </li>
+            ))}
+          </ul>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div
@@ -31,32 +69,8 @@ function ToolRow({
           animClass
         )}
       >
-        <ul className="flex shrink-0 items-center gap-3 pr-3 motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pr-0">
-          {items.map((tool) => (
-            <li
-              key={tool.name}
-              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-brand-navy whitespace-nowrap shadow-2xs transition-colors hover:border-brand-royal/50"
-            >
-              {tool.icon && <ToolIcon name={tool.icon} size={18} />}
-              <span>{tool.name}</span>
-            </li>
-          ))}
-        </ul>
-
-        <ul
-          aria-hidden="true"
-          className="flex shrink-0 items-center gap-3 pr-3 motion-reduce:hidden"
-        >
-          {items.map((tool) => (
-            <li
-              key={`${tool.name}-dup`}
-              className="inline-flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-brand-navy whitespace-nowrap shadow-2xs"
-            >
-              {tool.icon && <ToolIcon name={tool.icon} size={18} />}
-              <span>{tool.name}</span>
-            </li>
-          ))}
-        </ul>
+        {renderHalf(0)}
+        {renderHalf(1)}
       </div>
     </div>
   );

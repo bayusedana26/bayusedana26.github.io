@@ -26,6 +26,7 @@ const OPTICAL_LOGO_HEIGHT: Record<string, string> = {
   "universitas-trisakti": "h-9 sm:h-11 max-w-[140px]",
   "unika-atma-jaya": "h-8 sm:h-10 max-w-[170px]",
   "pusdiklat-tni": "h-9 sm:h-11 max-w-[120px]",
+  "universitas-ciputra": "h-9 sm:h-11 max-w-[130px]",
   "untag-samarinda": "h-9 sm:h-11 max-w-[120px]",
   ashaedu: "h-9 sm:h-11 max-w-[120px]",
 };
@@ -44,6 +45,7 @@ const COMPACT_OPTICAL_LOGO_HEIGHT: Record<string, string> = {
   "universitas-trisakti": "h-7 sm:h-8 max-w-[110px]",
   "unika-atma-jaya": "h-6 sm:h-7 max-w-[135px]",
   "pusdiklat-tni": "h-7 sm:h-8 max-w-[95px]",
+  "universitas-ciputra": "h-7 sm:h-8 max-w-[100px]",
   "untag-samarinda": "h-7 sm:h-8 max-w-[95px]",
   ashaedu: "h-7 sm:h-8 max-w-[95px]",
 };
@@ -106,6 +108,48 @@ export function Marquee({
 }: MarqueeProps) {
   const animationClass =
     direction === "right" ? "animate-marquee-reverse" : "animate-marquee";
+  const copiesPerHalf = [0, 1, 2] as const;
+
+  const listSpacing = compact
+    ? "gap-x-8 sm:gap-x-11 pr-8 sm:pr-11"
+    : "gap-x-10 sm:gap-x-14 pr-10 sm:pr-14";
+
+  const renderHalf = (halfIndex: number) => (
+    <div
+      key={`half-${halfIndex}`}
+      aria-hidden={halfIndex > 0 ? true : undefined}
+      className={cn(
+        "flex shrink-0 items-center",
+        halfIndex > 0 && "motion-reduce:hidden"
+      )}
+    >
+      {copiesPerHalf.map((copyIndex) => {
+        const isPrimary = halfIndex === 0 && copyIndex === 0;
+        return (
+          <ul
+            key={`copy-${halfIndex}-${copyIndex}`}
+            aria-hidden={!isPrimary ? true : undefined}
+            className={cn(
+              "flex shrink-0 items-center",
+              listSpacing,
+              isPrimary
+                ? "motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-6 motion-reduce:gap-y-3 motion-reduce:pr-0"
+                : "motion-reduce:hidden"
+            )}
+          >
+            {items.map((partner) => (
+              <MarqueeItem
+                key={`${halfIndex}-${copyIndex}-${partner.id}`}
+                partner={partner}
+                decorative={!isPrimary}
+                compact={compact}
+              />
+            ))}
+          </ul>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div
@@ -123,37 +167,8 @@ export function Marquee({
           animationClass
         )}
       >
-        <ul
-          className={cn(
-            "flex shrink-0 items-center motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-6 motion-reduce:gap-y-3 motion-reduce:pr-0",
-            compact
-              ? "gap-x-8 sm:gap-x-11 pr-8 sm:pr-11"
-              : "gap-x-10 sm:gap-x-14 pr-10 sm:pr-14"
-          )}
-        >
-          {items.map((partner) => (
-            <MarqueeItem key={partner.id} partner={partner} compact={compact} />
-          ))}
-        </ul>
-
-        <ul
-          aria-hidden="true"
-          className={cn(
-            "flex shrink-0 items-center motion-reduce:hidden",
-            compact
-              ? "gap-x-8 sm:gap-x-11 pr-8 sm:pr-11"
-              : "gap-x-10 sm:gap-x-14 pr-10 sm:pr-14"
-          )}
-        >
-          {items.map((partner) => (
-            <MarqueeItem
-              key={`${partner.id}-dup`}
-              partner={partner}
-              decorative
-              compact={compact}
-            />
-          ))}
-        </ul>
+        {renderHalf(0)}
+        {renderHalf(1)}
       </div>
     </div>
   );

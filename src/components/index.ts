@@ -23,6 +23,6 @@ export {
   Experience,
   Gallery,
   Hero,
-  Partners,
+  PartnersDock,
   Work,
 } from "./sections";

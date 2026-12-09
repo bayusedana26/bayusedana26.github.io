@@ -4,38 +4,42 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { MapPin } from "lucide-react";
+import { PartnersDock } from "@/components/sections/PartnersDock";
 import { Button } from "@/components/ui/Button";
-import { Profile } from "@/types";
+import { Partner, Profile } from "@/types";
 
 export interface HeroProps {
   profile: Profile;
+  partners: Partner[];
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero({ profile }: HeroProps) {
-  const heroRef = useRef<HTMLElement>(null);
+export function Hero({ profile, partners }: HeroProps) {
+  const heroTopRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
-    target: heroRef,
+    target: heroTopRef,
     offset: ["start start", "end start"],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 54]);
-  const frameY = useTransform(scrollYProgress, [0, 1], [0, 20]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const frameY = useTransform(scrollYProgress, [0, 1], [0, 16]);
   const [firstName, ...restName] = profile.name.split(" ");
   const lastName = restName.join(" ");
 
   return (
     <section
       id="home"
-      ref={heroRef}
-      className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-between pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-14 bg-[radial-gradient(ellipse_65%_55%_at_86%_18%,rgba(22,165,245,0.13),transparent_65%),radial-gradient(ellipse_50%_45%_at_8%_90%,rgba(8,102,198,0.08),transparent_60%)]"
+      className="relative border-b border-slate-200/90 bg-[radial-gradient(ellipse_65%_55%_at_86%_14%,rgba(22,165,245,0.13),transparent_60%),radial-gradient(ellipse_50%_45%_at_8%_62%,rgba(8,102,198,0.08),transparent_58%)]"
     >
-      <div className="max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 flex-1 flex items-center">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-10 xl:gap-x-12 items-start lg:items-center">
-          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end space-y-4">
+      <div
+        ref={heroTopRef}
+        className="max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-12"
+      >
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-y-7 lg:gap-x-10 xl:gap-x-12 items-start lg:items-center">
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end space-y-3">
             <m.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -49,7 +53,7 @@ export function Hero({ profile }: HeroProps) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE, delay: 0.08 }}
-              className="font-display text-[clamp(3.15rem,11vw,8.25rem)] font-bold uppercase tracking-tight leading-[0.88] text-brand-navy"
+              className="font-display text-[clamp(3rem,10.2vw,7.5rem)] font-bold uppercase tracking-tight leading-[0.88] text-brand-navy"
             >
               <span className="block">{firstName}</span>
               <span className="block">{lastName}</span>
@@ -62,18 +66,18 @@ export function Hero({ profile }: HeroProps) {
             transition={{ duration: 0.8, ease: EASE, delay: 0.14 }}
             className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 w-full"
           >
-            <div className="relative mx-auto max-w-[360px] sm:max-w-[400px] lg:max-w-none lg:ml-auto lg:pr-4 lg:pb-4">
+            <div className="relative mx-auto max-w-[340px] sm:max-w-[380px] lg:max-w-[420px] lg:ml-auto lg:pr-4 lg:pb-4">
               <m.div
                 aria-hidden="true"
                 initial={{ opacity: 0, x: -10, y: -10 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ duration: 0.85, ease: EASE, delay: 0.24 }}
                 style={prefersReducedMotion ? undefined : { y: frameY }}
-                className="hidden sm:block absolute top-4 left-4 right-0 bottom-0 rounded-xl bg-brand-navy"
+                className="hidden sm:block absolute top-3.5 left-3.5 right-0 bottom-0 rounded-xl bg-brand-navy"
               />
               <m.div
                 style={prefersReducedMotion ? undefined : { y: portraitY }}
-                className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-200 aspect-[4/5] max-h-[65svh] lg:max-h-[580px] w-full"
+                className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-200 aspect-[4/5] max-h-[58svh] lg:max-h-[470px] xl:max-h-[500px] w-full"
               >
                 <m.div
                   initial={
@@ -89,7 +93,7 @@ export function Hero({ profile }: HeroProps) {
                     width={profile.portrait.width}
                     height={profile.portrait.height}
                     priority
-                    sizes="(min-width: 1024px) 40vw, (min-width: 640px) 400px, 92vw"
+                    sizes="(min-width: 1024px) 38vw, (min-width: 640px) 380px, 90vw"
                     className="w-full h-full object-cover object-[center_14%]"
                   />
                 </m.div>
@@ -97,12 +101,12 @@ export function Hero({ profile }: HeroProps) {
             </div>
           </m.div>
 
-          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start space-y-6 pt-1">
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start space-y-5 pt-1">
             <m.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE, delay: 0.16 }}
-              className="font-display text-xl sm:text-2xl xl:text-[1.75rem] font-bold uppercase tracking-tight leading-[1.2] text-brand-navy"
+              className="font-display text-xl sm:text-2xl xl:text-[1.65rem] font-bold uppercase tracking-tight leading-[1.2] text-brand-navy"
             >
               <span>{profile.headline} </span>
               <span className="text-brand-royal">{profile.headlineHighlight}</span>
@@ -112,7 +116,7 @@ export function Hero({ profile }: HeroProps) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE, delay: 0.24 }}
-              className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-[34rem]"
+              className="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-[34rem]"
             >
               {profile.supportingCopy}
             </m.p>
@@ -157,7 +161,7 @@ export function Hero({ profile }: HeroProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, ease: EASE, delay: 0.44 }}
-              className="pt-4 border-t border-slate-200 max-w-md flex items-center gap-3"
+              className="pt-3.5 border-t border-slate-200 max-w-md flex items-center gap-3"
             >
               <span
                 aria-hidden="true"
@@ -171,20 +175,7 @@ export function Hero({ profile }: HeroProps) {
         </div>
       </div>
 
-      {!prefersReducedMotion && (
-        <div className="max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 pt-8 hidden lg:block [@media(max-height:700px)]:hidden motion-reduce:hidden">
-          <a
-            href="#expertise"
-            className="group inline-flex items-center gap-3 text-xs font-display font-semibold uppercase tracking-[0.16em] text-slate-600 hover:text-brand-navy transition-colors"
-          >
-            <span>Scroll</span>
-            <span
-              aria-hidden="true"
-              className="block w-10 group-hover:w-14 h-px bg-brand-navy/45 group-hover:bg-brand-royal transition-all duration-300"
-            />
-          </a>
-        </div>
-      )}
+      <PartnersDock partners={partners} />
     </section>
   );
 }

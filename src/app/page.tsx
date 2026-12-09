@@ -5,7 +5,6 @@ import {
   Experience,
   Gallery,
   Hero,
-  Partners,
   Work,
 } from "@/components/sections";
 import {
@@ -33,8 +32,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero profile={profile} />
-      <Partners partners={partners} />
+      <Hero profile={profile} partners={partners} />
       <AboutExpertise
         profile={profile}
         groups={expertiseGroups}

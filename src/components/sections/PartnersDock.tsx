@@ -41,6 +41,8 @@ export function PartnersDock({ partners }: PartnersDockProps) {
     count: number;
     items: Partner[];
     gridClass: string;
+    footnoteLabel?: string;
+    footnoteText: string;
   }[] = [
     {
       key: "top5",
@@ -48,6 +50,8 @@ export function PartnersDock({ partners }: PartnersDockProps) {
       count: topInstitutional.length,
       items: topInstitutional,
       gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-5",
+      footnoteLabel: "Additional sessions: ",
+      footnoteText: `${additionalInstitutional.map((p) => p.name).join(", ")}.`,
     },
     {
       key: "employers",
@@ -55,20 +59,26 @@ export function PartnersDock({ partners }: PartnersDockProps) {
       count: employers.length,
       items: employers,
       gridClass: "grid-cols-1 sm:grid-cols-3",
+      footnoteText:
+        "Three formal full-time roles alongside independent freelance consulting since 2023.",
     },
     {
       key: "training",
       label: "Training Partners",
       count: trainingPartners.length,
       items: trainingPartners,
-      gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2",
+      gridClass: "grid-cols-1 sm:grid-cols-2",
+      footnoteText:
+        "Recurring technical instruction, Python coaching, and data analytics mentoring cohorts.",
     },
     {
       key: "industry",
       label: "Industry",
       count: industryPartners.length,
       items: industryPartners,
-      gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2",
+      gridClass: "grid-cols-1 sm:grid-cols-2",
+      footnoteText:
+        "Payment gateway and promotional campaign integrations delivered at PT Indofun Digital Technology.",
     },
   ];
 
@@ -99,86 +109,87 @@ export function PartnersDock({ partners }: PartnersDockProps) {
   return (
     <div
       aria-labelledby="partners-dock-heading"
-      className="bg-[#F1F5FA]/90 border-t border-slate-200/90 pt-6 pb-8 sm:pt-7 sm:pb-10"
+      className="bg-[#F1F5FA]/90 border-t border-slate-200/90 pt-3 pb-4 sm:pt-3.5 sm:pb-4"
     >
-      <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10 mb-3.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
-        <h2
-          id="partners-dock-heading"
-          className="font-display text-xs font-bold uppercase tracking-[0.14em] text-brand-royal"
-        >
-          Institutions &amp; Collaborations
-        </h2>
-        <p className="text-xs text-slate-600">
-          Employers, training partners, institutional sessions &amp; fintech integrations
-        </p>
-      </div>
-
-      <div className="space-y-1.5">
+      <div className="space-y-0.5">
         <Marquee
           items={marqueeRowOne}
           direction="left"
+          compact
           label="Employers, training partners, and industry collaborations"
         />
         <Marquee
           items={institutionalAll}
           direction="right"
+          compact
           label="Institutional engagements"
         />
       </div>
 
-      <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10 mt-5 pt-5 border-t border-slate-200/90">
-        <div
-          role="tablist"
-          aria-label="Organizations by relationship type"
-          className="flex flex-wrap items-center gap-2"
-        >
-          {tabs.map((tab, index) => {
-            const isSelected = activeTab === tab.key;
-            return (
-              <button
-                key={tab.key}
-                ref={(el) => {
-                  tabRefs.current[index] = el;
-                }}
-                id={`partner-tab-${tab.key}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls={`partner-panel-${tab.key}`}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => setActiveTab(tab.key)}
-                onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={cn(
-                  "relative inline-flex items-center gap-2 min-h-11 px-3.5 py-2 rounded-md border text-xs sm:text-sm font-medium transition-colors",
-                  isSelected
-                    ? "text-white border-brand-navy"
-                    : "bg-white text-brand-navy border-slate-300 hover:border-brand-navy"
-                )}
-              >
-                {isSelected && (
-                  <m.span
-                    layoutId="partner-tab-pill"
-                    transition={{
-                      type: "spring",
-                      stiffness: 420,
-                      damping: 34,
-                    }}
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-[5px] bg-brand-navy"
-                  />
-                )}
-                <span className="relative z-10">{tab.label}</span>
-                <span
+      <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10 mt-2.5 pt-2.5 border-t border-slate-200/90">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+          <div className="min-w-0">
+            <h2
+              id="partners-dock-heading"
+              className="font-display text-xs font-bold uppercase tracking-[0.14em] text-brand-royal"
+            >
+              Institutions &amp; Collaborations
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Organizations by relationship type"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {tabs.map((tab, index) => {
+              const isSelected = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  id={`partner-tab-${tab.key}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls={`partner-panel-${tab.key}`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setActiveTab(tab.key)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={cn(
-                    "relative z-10 text-[11px] tabular-nums",
-                    isSelected ? "text-slate-300" : "text-slate-500"
+                    "relative inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 rounded-md border text-xs font-medium transition-colors",
+                    isSelected
+                      ? "text-white border-brand-navy"
+                      : "bg-white text-brand-navy border-slate-300 hover:border-brand-navy"
                   )}
                 >
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
+                  {isSelected && (
+                    <m.span
+                      layoutId="partner-tab-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-[5px] bg-brand-navy"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                  <span
+                    className={cn(
+                      "relative z-10 text-[11px] tabular-nums",
+                      isSelected ? "text-slate-300" : "text-slate-500"
+                    )}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <AnimatePresence mode="wait">
@@ -187,13 +198,13 @@ export function PartnersDock({ partners }: PartnersDockProps) {
             id={`partner-panel-${currentTab.key}`}
             role="tabpanel"
             aria-labelledby={`partner-tab-${currentTab.key}`}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4"
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -3 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-2.5"
           >
-            <ul className={cn("grid gap-3", currentTab.gridClass)}>
+            <ul className={cn("grid gap-2.5", currentTab.gridClass)}>
               {currentTab.items.map((item) => {
                 const badgeAsset = item.iconLogo ?? item.logo;
                 const isFullBleed =
@@ -202,17 +213,18 @@ export function PartnersDock({ partners }: PartnersDockProps) {
                 return (
                   <li
                     key={item.id}
-                    className="flex items-center gap-3 rounded-lg bg-white border border-slate-200/90 px-3.5 py-3 shadow-2xs"
+                    title={`${item.name}: ${item.context}`}
+                    className="h-full min-h-[66px] flex items-center gap-2.5 rounded-lg bg-white border border-slate-200/90 px-3 py-2 shadow-2xs"
                   >
                     <InstitutionalLogo
                       src={badgeAsset?.src}
                       alt={item.name}
-                      width={badgeAsset?.width ?? 36}
-                      height={badgeAsset?.height ?? 36}
-                      className={isFullBleed ? "w-9 h-9 p-0" : "w-9 h-9 p-1"}
+                      width={badgeAsset?.width ?? 32}
+                      height={badgeAsset?.height ?? 32}
+                      className={isFullBleed ? "w-8 h-8 p-0" : "w-8 h-8 p-1"}
                     />
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-semibold text-brand-navy leading-snug truncate">
+                      <p className="text-xs font-semibold text-brand-navy leading-snug truncate">
                         {item.name}
                       </p>
                       <p className="text-[11px] text-slate-600 leading-snug mt-0.5 line-clamp-2">
@@ -224,14 +236,14 @@ export function PartnersDock({ partners }: PartnersDockProps) {
               })}
             </ul>
 
-            {currentTab.key === "top5" && additionalInstitutional.length > 0 && (
-              <p className="mt-3 text-xs text-slate-600 leading-relaxed">
+            <p className="mt-2 text-[11px] text-slate-600 leading-relaxed">
+              {currentTab.footnoteLabel && (
                 <span className="font-semibold text-brand-navy">
-                  Additional sessions:{" "}
+                  {currentTab.footnoteLabel}
                 </span>
-                {additionalInstitutional.map((p) => p.name).join(", ")}.
-              </p>
-            )}
+              )}
+              {currentTab.footnoteText}
+            </p>
           </m.div>
         </AnimatePresence>
       </div>

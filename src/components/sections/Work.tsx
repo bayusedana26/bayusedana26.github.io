@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Lock } from "lucide-react";
 import { NdaPreviewModal } from "@/components/ui/NdaPreviewModal";
@@ -17,11 +18,23 @@ export interface WorkProps {
 type FilterOption = "All" | ProjectCategory;
 type AccessFilter = "all" | "public" | "nda";
 
+const CATEGORY_SHORT_LABEL: Record<FilterOption, string> = {
+  All: "All",
+  "Software Development": "Software",
+  "AI Applications": "AI & ML",
+  "Data Analytics": "Data & BI",
+  Automation: "Automation",
+  "Technical Solutions": "Tech Solutions",
+  "Digital Products": "Digital Products",
+};
+
 export function Work({ projects }: WorkProps) {
   const [activeCategory, setActiveCategory] = useState<FilterOption>("All");
   const [accessFilter, setAccessFilter] = useState<AccessFilter>("all");
+  const [selectedId, setSelectedId] = useState<string>(projects[0]?.id ?? "");
   const [ndaProject, setNdaProject] = useState<Project | null>(null);
   const ndaTriggerRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const categories = useMemo<FilterOption[]>(() => {
@@ -50,6 +63,15 @@ export function Work({ projects }: WorkProps) {
     });
   }, [projects, activeCategory, accessFilter]);
 
+  const activeIndex = useMemo(() => {
+    if (filteredProjects.length === 0) return -1;
+    const found = filteredProjects.findIndex((p) => p.id === selectedId);
+    return found >= 0 ? found : 0;
+  }, [filteredProjects, selectedId]);
+
+  const activeProject =
+    activeIndex >= 0 ? filteredProjects[activeIndex] : undefined;
+
   const openNdaModal = (project: Project, trigger: HTMLElement) => {
     ndaTriggerRef.current = trigger;
     setNdaProject(project);
@@ -58,6 +80,33 @@ export function Work({ projects }: WorkProps) {
   const resetFilters = () => {
     setActiveCategory("All");
     setAccessFilter("all");
+    if (projects[0]) setSelectedId(projects[0].id);
+  };
+
+  const selectFromShelf = (projectId: string) => {
+    setSelectedId(projectId);
+    if (stageRef.current) {
+      const rect = stageRef.current.getBoundingClientRect();
+      if (rect.top < 72 || rect.top > window.innerHeight * 0.55) {
+        stageRef.current.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "nearest",
+        });
+      }
+    }
+  };
+
+  const handlePrev = () => {
+    if (filteredProjects.length <= 1) return;
+    const prevIdx =
+      (activeIndex - 1 + filteredProjects.length) % filteredProjects.length;
+    setSelectedId(filteredProjects[prevIdx].id);
+  };
+
+  const handleNext = () => {
+    if (filteredProjects.length <= 1) return;
+    const nextIdx = (activeIndex + 1) % filteredProjects.length;
+    setSelectedId(filteredProjects[nextIdx].id);
   };
 
   return (
@@ -102,16 +151,16 @@ export function Work({ projects }: WorkProps) {
               </span>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Projects under NDA show cover previews only; public work opens directly.
+              Select any project on the shelf to inspect it in the spotlight stage.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-8 sm:mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-8 sm:mt-9 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-wrap items-center gap-1.5"
           >
             {categories.map((category) => {
               const isSelected = activeCategory === category;
@@ -125,9 +174,10 @@ export function Work({ projects }: WorkProps) {
                   key={category}
                   type="button"
                   aria-pressed={isSelected}
+                  aria-label={`Filter by ${category} (${count})`}
                   onClick={() => setActiveCategory(category)}
                   className={cn(
-                    "relative inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-md border text-sm font-medium transition-colors",
+                    "relative inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 rounded-md border text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors",
                     isSelected
                       ? "text-white border-brand-navy"
                       : "bg-white text-brand-navy border-slate-300 hover:border-brand-navy"
@@ -145,10 +195,12 @@ export function Work({ projects }: WorkProps) {
                       className="absolute inset-0 rounded-[5px] bg-brand-navy"
                     />
                   )}
-                  <span className="relative z-10">{category}</span>
+                  <span className="relative z-10">
+                    {CATEGORY_SHORT_LABEL[category] ?? category}
+                  </span>
                   <span
                     className={cn(
-                      "relative z-10 text-xs tabular-nums",
+                      "relative z-10 text-[11px] tabular-nums",
                       isSelected ? "text-slate-300" : "text-slate-500"
                     )}
                   >
@@ -167,7 +219,7 @@ export function Work({ projects }: WorkProps) {
             {(
               [
                 { key: "all", label: "All Access" },
-                { key: "public", label: "Public Only", dot: "bg-emerald-600" },
+                { key: "public", label: "Public", dot: "bg-emerald-600" },
                 { key: "nda", label: "NDA", dot: "bg-red-600" },
               ] as const
             ).map((opt) => {
@@ -179,7 +231,7 @@ export function Work({ projects }: WorkProps) {
                   aria-pressed={isSelected}
                   onClick={() => setAccessFilter(opt.key)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 rounded text-xs sm:text-sm font-medium whitespace-nowrap transition-colors",
+                    "inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 rounded text-xs font-medium whitespace-nowrap transition-colors",
                     isSelected
                       ? opt.key === "nda"
                         ? "bg-red-50 text-red-700 border border-red-200"
@@ -202,39 +254,134 @@ export function Work({ projects }: WorkProps) {
           </div>
         </div>
 
-        {filteredProjects.length > 0 ? (
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project, index) => {
-                const isFeatured =
-                  index === 0 &&
-                  activeCategory === "All" &&
-                  accessFilter === "all" &&
-                  filteredProjects.length > 2;
-                return (
-                  <m.div
-                    key={project.id}
-                    layout={!prefersReducedMotion}
-                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{
-                      duration: 0.28,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className={cn(
-                      isFeatured && "md:col-span-2 lg:col-span-3"
-                    )}
-                  >
-                    <ProjectCard
-                      project={project}
-                      featured={isFeatured}
-                      onPreviewNda={openNdaModal}
-                    />
-                  </m.div>
-                );
-              })}
-            </AnimatePresence>
+        {activeProject ? (
+          <div className="mt-7 space-y-6">
+            <div ref={stageRef} className="scroll-mt-24">
+              <AnimatePresence mode="wait">
+                <m.div
+                  key={activeProject.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <ProjectCard
+                    project={activeProject}
+                    featured
+                    index={activeIndex}
+                    total={filteredProjects.length}
+                    onPrev={handlePrev}
+                    onNext={handleNext}
+                    onPreviewNda={openNdaModal}
+                  />
+                </m.div>
+              </AnimatePresence>
+            </div>
+
+            {filteredProjects.length > 1 && (
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-brand-navy">
+                    Project Shelf ({filteredProjects.length})
+                  </p>
+                  <p className="text-xs text-slate-600">
+                    Click any card to switch spotlight
+                  </p>
+                </div>
+
+                <ul
+                  aria-label="Selectable project shelf"
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
+                >
+                  {filteredProjects.map((project, idx) => {
+                    const isSelected = project.id === activeProject.id;
+                    const isNda = Boolean(project.confidential);
+
+                    return (
+                      <li key={project.id} className="h-full">
+                        <button
+                          type="button"
+                          onClick={() => selectFromShelf(project.id)}
+                          aria-pressed={isSelected}
+                          aria-label={`Spotlight ${project.title}`}
+                          className={cn(
+                            "group relative h-full w-full text-left flex flex-col rounded-lg bg-white border overflow-hidden transition-all duration-200",
+                            isSelected
+                              ? isNda
+                                ? "border-red-500 ring-2 ring-red-500/20 shadow-md -translate-y-0.5"
+                                : "border-brand-royal ring-2 ring-brand-royal/20 shadow-md -translate-y-0.5"
+                              : "border-slate-200/90 shadow-2xs hover:border-brand-navy/50 hover:-translate-y-0.5 hover:shadow-sm"
+                          )}
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                            <Image
+                              src={project.image.src}
+                              alt={project.image.alt ?? project.title}
+                              width={project.image.width}
+                              height={project.image.height}
+                              sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 46vw"
+                              className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
+                            />
+
+                            <span
+                              className={cn(
+                                "absolute top-1.5 left-1.5 rounded px-1.5 py-0.5 text-[10px] font-display font-bold tabular-nums",
+                                isSelected
+                                  ? "bg-brand-navy text-white"
+                                  : "bg-white/90 text-brand-navy border border-slate-200/80"
+                              )}
+                            >
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+
+                            <span
+                              title={isNda ? "NDA Cover Only" : `Public · ${project.typeLabel}`}
+                              className={cn(
+                                "absolute top-1.5 right-1.5 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold",
+                                isNda
+                                  ? "bg-red-50/95 text-red-700 border border-red-200"
+                                  : "bg-emerald-50/95 text-emerald-700 border border-emerald-200"
+                              )}
+                            >
+                              {isNda ? (
+                                <>
+                                  <Lock className="w-2.5 h-2.5" aria-hidden="true" />
+                                  <span>NDA</span>
+                                </>
+                              ) : (
+                                <>
+                                  <span
+                                    aria-hidden="true"
+                                    className="w-1.5 h-1.5 rounded-full bg-emerald-600"
+                                  />
+                                  <span>Public</span>
+                                </>
+                              )}
+                            </span>
+                          </div>
+
+                          <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-1.5">
+                            <p className="font-display text-xs font-bold text-brand-navy leading-snug line-clamp-2">
+                              {project.title}
+                            </p>
+                            <div className="flex items-center justify-between gap-1 text-[11px]">
+                              <span className="text-slate-600 truncate">
+                                {project.typeLabel}
+                              </span>
+                              {isSelected && (
+                                <span className="font-semibold text-brand-royal shrink-0">
+                                  Viewing
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </div>
         ) : (
           <div

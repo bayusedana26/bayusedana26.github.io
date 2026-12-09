@@ -26,10 +26,12 @@ export function AboutExpertise({
 
   return (
     <section
-      id="about"
+      id="expertise"
       aria-labelledby="about-heading"
       className="py-16 sm:py-24 lg:py-28 bg-white"
     >
+      <span id="about" className="sr-only" aria-hidden="true" />
+      <span id="skills" className="sr-only" aria-hidden="true" />
       <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-12 border-b border-slate-200">
           <Reveal className="lg:col-span-7 space-y-3">
@@ -54,8 +56,7 @@ export function AboutExpertise({
           </Reveal>
         </div>
 
-        <div id="expertise" className="pt-10 sm:pt-12 scroll-mt-20">
-          <span id="skills" className="sr-only" aria-hidden="true" />
+        <div className="pt-10 sm:pt-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
             {aiGroup && (
               <Reveal className="lg:col-span-6 flex">

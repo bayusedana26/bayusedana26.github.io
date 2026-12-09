@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "expertise", label: "Expertise" },
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
@@ -24,7 +23,6 @@ const NAV_LINKS = [
 
 const OBSERVED_IDS = [
   "home",
-  "about",
   "expertise",
   "work",
   "experience",

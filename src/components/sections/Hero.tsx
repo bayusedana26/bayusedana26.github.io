@@ -174,7 +174,7 @@ export function Hero({ profile }: HeroProps) {
       {!prefersReducedMotion && (
         <div className="max-w-container mx-auto w-full px-5 sm:px-8 lg:px-10 pt-8 hidden lg:block [@media(max-height:700px)]:hidden motion-reduce:hidden">
           <a
-            href="#about"
+            href="#expertise"
             className="group inline-flex items-center gap-3 text-xs font-display font-semibold uppercase tracking-[0.16em] text-slate-600 hover:text-brand-navy transition-colors"
           >
             <span>Scroll</span>

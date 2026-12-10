@@ -50,14 +50,6 @@ export async function generateMetadata({
   };
 }
 
-function PendingPlaceholder({ section }: { section: string }) {
-  return (
-    <div className="rounded-lg border border-dashed border-slate-300 bg-white px-5 py-4 text-sm text-slate-600">
-      Content pending: Bayu to provide the {section} details.
-    </div>
-  );
-}
-
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
@@ -77,17 +69,26 @@ export default async function CaseStudyPage({ params }: PageProps) {
       ? allCaseStudies[(currentIdx + 1) % allCaseStudies.length]
       : null;
 
-  const textSections: {
-    number: string;
-    label: string;
-    keyName: string;
-    content?: string;
-  }[] = [
-    { number: "01", label: "Overview", keyName: "overview", content: caseStudy.overview },
-    { number: "02", label: "Problem", keyName: "problem", content: caseStudy.problem },
-    { number: "03", label: "Approach", keyName: "approach", content: caseStudy.approach },
-    { number: "04", label: "Solution", keyName: "solution", content: caseStudy.solution },
-  ];
+  const textSections = [
+    { label: "Overview", keyName: "overview", content: caseStudy.overview },
+    { label: "Problem", keyName: "problem", content: caseStudy.problem },
+    { label: "Approach", keyName: "approach", content: caseStudy.approach },
+    { label: "Solution", keyName: "solution", content: caseStudy.solution },
+  ].filter(
+    (section): section is { label: string; keyName: string; content: string } =>
+      Boolean(section.content)
+  );
+
+  let sectionCounter = 0;
+  const nextNumber = () => String(++sectionCounter).padStart(2, "0");
+
+  const numberedTextSections = textSections.map((section) => ({
+    ...section,
+    number: nextNumber(),
+  }));
+  const techNumber = techList.length > 0 ? nextNumber() : null;
+  const outcomeNumber = caseStudy.outcome ? nextNumber() : null;
+  const visualsNumber = visuals.length > 0 ? nextNumber() : null;
 
   return (
     <article className="relative overflow-x-clip py-12 sm:py-16 lg:py-20 bg-brand-paper bg-[radial-gradient(ellipse_60%_30%_at_85%_4%,rgba(22,165,245,0.12),transparent_65%),radial-gradient(ellipse_45%_25%_at_8%_16%,rgba(8,102,198,0.07),transparent_62%)]">
@@ -140,7 +141,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </header>
 
         <div className="mt-10 space-y-10">
-          {textSections.map((section) => (
+          {numberedTextSections.map((section) => (
             <section
               key={section.label}
               aria-labelledby={`cs-${section.keyName}`}
@@ -158,34 +159,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </h2>
               </div>
               <div className="md:col-span-8">
-                {section.content ? (
-                  <p className="text-base text-slate-700 leading-relaxed">
-                    {section.content}
-                  </p>
-                ) : (
-                  <PendingPlaceholder section={section.keyName} />
-                )}
+                <p className="text-base text-slate-700 leading-relaxed">
+                  {section.content}
+                </p>
               </div>
             </section>
           ))}
 
-          <section
-            aria-labelledby="cs-technology"
-            className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 pt-2"
-          >
-            <div className="md:col-span-4 flex items-baseline gap-3">
-              <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
-                05
-              </span>
-              <h2
-                id="cs-technology"
-                className="font-display text-lg sm:text-xl font-bold text-brand-navy"
-              >
-                Technology
-              </h2>
-            </div>
-            <div className="md:col-span-8">
-              {techList.length > 0 ? (
+          {techNumber && (
+            <section
+              aria-labelledby="cs-technology"
+              className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 pt-2"
+            >
+              <div className="md:col-span-4 flex items-baseline gap-3">
+                <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
+                  {techNumber}
+                </span>
+                <h2
+                  id="cs-technology"
+                  className="font-display text-lg sm:text-xl font-bold text-brand-navy"
+                >
+                  Technology
+                </h2>
+              </div>
+              <div className="md:col-span-8">
                 <ul className="flex flex-wrap gap-2.5">
                   {techList.map((item) => (
                     <li
@@ -196,60 +193,56 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <PendingPlaceholder section="technology" />
-              )}
-            </div>
-          </section>
+              </div>
+            </section>
+          )}
 
-          <section
-            aria-labelledby="cs-outcome"
-            className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 pt-2"
-          >
-            <div className="md:col-span-4 flex items-baseline gap-3">
-              <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
-                06
-              </span>
-              <h2
-                id="cs-outcome"
-                className="font-display text-lg sm:text-xl font-bold text-brand-navy"
-              >
-                Outcome
-              </h2>
-            </div>
-            <div className="md:col-span-8">
-              {caseStudy.outcome ? (
+          {outcomeNumber && caseStudy.outcome && (
+            <section
+              aria-labelledby="cs-outcome"
+              className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 pt-2"
+            >
+              <div className="md:col-span-4 flex items-baseline gap-3">
+                <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
+                  {outcomeNumber}
+                </span>
+                <h2
+                  id="cs-outcome"
+                  className="font-display text-lg sm:text-xl font-bold text-brand-navy"
+                >
+                  Outcome
+                </h2>
+              </div>
+              <div className="md:col-span-8">
                 <p className="text-base text-slate-700 leading-relaxed">
                   {caseStudy.outcome}
                 </p>
-              ) : (
-                <PendingPlaceholder section="outcome" />
-              )}
-            </div>
-          </section>
+              </div>
+            </section>
+          )}
 
-          <section
-            aria-labelledby="cs-visuals"
-            className="pt-8 border-t border-slate-200 space-y-5"
-          >
-            <div className="flex items-baseline gap-3">
-              <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
-                07
-              </span>
-              <h2
-                id="cs-visuals"
-                className="font-display text-lg sm:text-xl font-bold text-brand-navy"
-              >
-                Visual Documentation
-              </h2>
-            </div>
+          {visualsNumber && (
+            <section
+              aria-labelledby="cs-visuals"
+              className="pt-8 border-t border-slate-200 space-y-5"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-display text-xs font-bold tracking-wider text-brand-royal">
+                  {visualsNumber}
+                </span>
+                <h2
+                  id="cs-visuals"
+                  className="font-display text-lg sm:text-xl font-bold text-brand-navy"
+                >
+                  Visual Documentation
+                </h2>
+              </div>
 
-            {visuals.length > 0 ? (
               <div className="space-y-6">
                 {visuals.map((visual) => (
                   <figure
                     key={visual.src}
-                    className="rounded-xl overflow-hidden border border-slate-200 bg-white"
+                    className="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-xs"
                   >
                     <Image
                       src={visual.src}
@@ -267,10 +260,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   </figure>
                 ))}
               </div>
-            ) : (
-              <PendingPlaceholder section="visual documentation" />
-            )}
-          </section>
+            </section>
+          )}
 
           <footer className="pt-10 mt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
             {nextCaseStudy && (

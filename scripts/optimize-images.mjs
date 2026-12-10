@@ -307,7 +307,7 @@ async function run() {
     });
   }
 
-  // Open Graph card (1200x630): Deep Navy editorial typography on the left, portrait on the right.
+  // Open Graph card (1200x630): Deep Navy editorial typography + DwB brand mark on the left, portrait on the right.
   const ogDest = path.join(ROOT, "public/images/og/bayu-sedana-og.jpg");
   await ensureDir(ogDest);
   const portraitBuffer = await sharp(path.join(ROOT, "public/assets/images/Bayu_CV.png"))
@@ -315,18 +315,33 @@ async function run() {
     .resize({ height: 630, withoutEnlargement: true })
     .toBuffer({ resolveWithObject: true });
 
+  const dwbBadgeBuffer = await sharp(
+    path.join(ROOT, "public/images/brand/dwb-symbol-light.webp")
+  )
+    .resize({ height: 38, withoutEnlargement: true })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+
   const portraitWidth = portraitBuffer.info.width;
   const leftWidth = Math.max(0, 1200 - portraitWidth);
+  const badgeW = dwbBadgeBuffer.info.width + 24;
+  const badgeH = 54;
 
   const ogSvg = Buffer.from(`
     <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+      <defs>
+        <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1" />
+        </pattern>
+      </defs>
       <rect width="1200" height="630" fill="#071D49" />
+      <rect width="${leftWidth}" height="630" fill="url(#grid)" />
       <rect x="${leftWidth - 4}" y="0" width="4" height="630" fill="#16A5F5" />
-      <rect x="72" y="72" width="46" height="46" rx="8" fill="#FFFFFF" />
-      <text x="95" y="103" text-anchor="middle" fill="#071D49" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700">BS</text>
-      <text x="136" y="102" fill="#94A3B8" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="2">BAYUSEDANA26.GITHUB.IO</text>
-      <text x="72" y="254" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2">BAYU</text>
-      <text x="72" y="346" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2">SEDANA</text>
+      <rect x="72" y="66" width="${badgeW}" height="${badgeH}" rx="10" fill="#FFFFFF" />
+      <text x="${72 + badgeW + 20}" y="89" fill="#16A5F5" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2.5">DEVELOP WITH BAYU</text>
+      <text x="${72 + badgeW + 20}" y="112" fill="#94A3B8" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.8">BAYUSEDANA26.GITHUB.IO</text>
+      <text x="72" y="256" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2">BAYU</text>
+      <text x="72" y="348" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-2">SEDANA</text>
       <text x="72" y="410" fill="#CBD5E1" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="500">Software Engineer · Product Thinker · AI Specialist</text>
       <rect x="72" y="476" width="56" height="4" rx="2" fill="#16A5F5" />
       <text x="144" y="485" fill="#16A5F5" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">WORK SMART WITH AI.</text>
@@ -335,8 +350,11 @@ async function run() {
   `);
 
   const ogInfo = await sharp(ogSvg)
-    .composite([{ input: portraitBuffer.data, left: leftWidth, top: 0 }])
-    .jpeg({ quality: 88, mozjpeg: true })
+    .composite([
+      { input: dwbBadgeBuffer.data, left: 72 + 12, top: 66 + Math.round((badgeH - dwbBadgeBuffer.info.height) / 2) },
+      { input: portraitBuffer.data, left: leftWidth, top: 0 },
+    ])
+    .jpeg({ quality: 90, mozjpeg: true })
     .toFile(ogDest);
 
   results.push({

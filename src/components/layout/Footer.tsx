@@ -71,13 +71,15 @@ export function Footer({
       <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="flex items-center gap-3.5">
-            <Image
-              src="/images/brand/dwb-app-icon.webp"
-              alt="Develop with Bayu app icon"
-              width={40}
-              height={40}
-              className="w-10 h-10 rounded-lg shadow-2xs shrink-0"
-            />
+            <span className="inline-flex items-center justify-center h-11 px-2.5 rounded-lg bg-white border border-slate-200/90 shadow-2xs shrink-0">
+              <Image
+                src="/images/brand/dwb-symbol-light.webp"
+                alt="Develop with Bayu logo"
+                width={240}
+                height={107}
+                className="h-7 w-auto object-contain"
+              />
+            </span>
             <div className="space-y-0.5">
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <p className="font-display text-lg font-bold tracking-tight text-brand-navy">

@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Bayu Sedana",
+    "Develop with Bayu",
+    "DwB",
     "Software Engineer",
     "Product Thinker",
     "AI Specialist",
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Bayu Sedana",
+    siteName: "Bayu Sedana · Develop with Bayu",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: [
@@ -84,6 +86,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Bayu Sedana",
+    alternateName: "Develop with Bayu",
     jobTitle: "Software Engineer, Product & AI Specialist",
     url: SITE_URL,
     sameAs: [

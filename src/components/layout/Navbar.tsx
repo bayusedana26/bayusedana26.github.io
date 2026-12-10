@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
@@ -127,15 +128,25 @@ export function Navbar() {
       <div className="max-w-container mx-auto h-full px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
         <a
           href="/#home"
-          className="inline-flex items-center gap-2.5 min-h-11 font-display text-base sm:text-lg font-bold tracking-tight text-brand-navy hover:text-brand-royal transition-colors"
+          aria-label="Bayu Sedana, Develop with Bayu home"
+          className="group inline-flex items-center gap-2.5 min-h-11"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex items-center justify-center w-7 h-7 rounded bg-brand-navy text-white text-xs font-bold tracking-tight"
-          >
-            BS
+          <Image
+            src="/images/brand/dwb-app-icon.webp"
+            alt="Develop with Bayu app icon"
+            width={36}
+            height={36}
+            priority
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-2xs shrink-0 transition-transform duration-200 group-hover:scale-[1.04]"
+          />
+          <span className="flex flex-col">
+            <span className="font-display text-[15px] sm:text-base font-bold leading-none tracking-tight text-brand-navy group-hover:text-brand-royal transition-colors">
+              Bayu Sedana
+            </span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-600 leading-none mt-1">
+              Develop with Bayu
+            </span>
           </span>
-          <span>Bayu Sedana</span>
         </a>
 
         <nav

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { ArrowUp, Mail } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
@@ -69,11 +70,25 @@ export function Footer({
     <footer className="bg-white border-t border-slate-200">
       <div className="max-w-container mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-1">
-            <p className="font-display text-lg font-bold tracking-tight text-brand-navy">
-              {name}
-            </p>
-            <p className="text-sm text-slate-600">{title}</p>
+          <div className="flex items-center gap-3.5">
+            <Image
+              src="/images/brand/dwb-app-icon.webp"
+              alt="Develop with Bayu app icon"
+              width={40}
+              height={40}
+              className="w-10 h-10 rounded-lg shadow-2xs shrink-0"
+            />
+            <div className="space-y-0.5">
+              <div className="flex flex-wrap items-baseline gap-x-2">
+                <p className="font-display text-lg font-bold tracking-tight text-brand-navy">
+                  {name}
+                </p>
+                <span className="font-display text-xs font-semibold uppercase tracking-[0.12em] text-brand-royal">
+                  Develop with Bayu
+                </span>
+              </div>
+              <p className="text-sm text-slate-600">{title}</p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -100,7 +115,7 @@ export function Footer({
         </div>
 
         <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-slate-600">
-          <p>&copy; {year} {name}. All rights reserved.</p>
+          <p>&copy; {year} {name} · Develop with Bayu. All rights reserved.</p>
           <a
             href="/#home"
             className="inline-flex items-center gap-1.5 min-h-11 font-medium text-brand-navy hover:text-brand-royal transition-colors self-start sm:self-auto"

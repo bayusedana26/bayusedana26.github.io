@@ -176,7 +176,11 @@ export function Hero({ profile, partners }: HeroProps) {
                 className="w-6 h-0.5 bg-brand-royal shrink-0"
               />
               <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-brand-navy">
-                {profile.tagline}
+                <span className="text-brand-royal">Develop with Bayu</span>
+                <span aria-hidden="true" className="mx-2 text-slate-400">
+                  ·
+                </span>
+                <span>{profile.tagline}</span>
               </p>
             </m.div>
           </div>

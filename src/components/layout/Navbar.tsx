@@ -129,18 +129,16 @@ export function Navbar() {
         <a
           href="/#home"
           aria-label="Bayu Sedana, Develop with Bayu home"
-          className="group inline-flex items-center gap-3 min-h-11"
+          className="group inline-flex items-center gap-2.5 min-h-11"
         >
-          <span className="inline-flex items-center justify-center h-9 sm:h-10 px-2 rounded-lg bg-white border border-slate-200/90 shadow-2xs shrink-0 transition-all duration-200 group-hover:border-brand-royal/50 group-hover:shadow-xs">
-            <Image
-              src="/images/brand/dwb-symbol-light.webp"
-              alt="Develop with Bayu logo"
-              width={240}
-              height={107}
-              priority
-              className="h-6 sm:h-7 w-auto object-contain"
-            />
-          </span>
+          <Image
+            src="/images/brand/dwb-symbol-light.webp"
+            alt="Develop with Bayu logo"
+            width={240}
+            height={107}
+            priority
+            className="h-8 sm:h-9 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.04]"
+          />
           <span className="flex flex-col">
             <span className="font-display text-[15px] sm:text-base font-bold leading-none tracking-tight text-brand-navy group-hover:text-brand-royal transition-colors">
               Bayu Sedana

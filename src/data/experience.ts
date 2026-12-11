@@ -25,7 +25,20 @@ export const experiences: ExperienceItem[] = [
     achievements: [
       "Delivered training across Bank Indonesia (Pusat, Jawa Timur, Sulsel, Semarang & Banten), BINUS University, Universitas Trisakti, Unika Atma Jaya, Universitas Ciputra Surabaya, Universitas Terbuka, Pusdiklat TNI, and Dana Pensiun.",
     ],
-    tags: ["Python", "Generative AI", "Machine Learning", "Curriculum Design"],
+    techStack: [
+      { name: "Python", icon: "python" },
+      { name: "SQL", icon: "postgresql" },
+      { name: "Google Colab", icon: "colab" },
+      { name: "Pandas", icon: "pandas" },
+      { name: "NumPy", icon: "numpy" },
+      { name: "Scikit-learn", icon: "scikitlearn" },
+      { name: "OpenCV", icon: "opencv" },
+      { name: "YOLO", icon: "yolo" },
+      { name: "Looker Studio", icon: "looker" },
+      { name: "Tableau", icon: "tableau" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "Google Apps Script", icon: "appsscript" },
+    ],
   },
   {
     id: "indofun-digital-technology",
@@ -51,7 +64,14 @@ export const experiences: ExperienceItem[] = [
       "Contributed to 25% revenue growth through customer behavior and technical requirements analysis.",
       "Supported the launch of Idle Dynasty, Google Play Store Awards 2021 winner.",
     ],
-    tags: ["Fintech Integration", "ShopeePay", "DANA", "User Analytics", "SOPs"],
+    techStack: [
+      { name: "SQL", icon: "postgresql" },
+      { name: "Tableau", icon: "tableau" },
+      { name: "Spreadsheets / Excel", icon: "spreadsheets" },
+      { name: "REST APIs", icon: "api" },
+      { name: "ShopeePay API", icon: "payment" },
+      { name: "DANA API", icon: "payment" },
+    ],
   },
   {
     id: "glints-software-trainee",
@@ -74,7 +94,14 @@ export const experiences: ExperienceItem[] = [
       "Optimized relational database queries and verified endpoint stability prior to staging releases.",
     ],
     achievements: [],
-    tags: ["Node.js", "Express", "REST APIs", "Unit Testing", "Agile / Scrum"],
+    techStack: [
+      { name: "Node.js", icon: "nodejs" },
+      { name: "Express", icon: "express" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "PostgreSQL / SQL", icon: "postgresql" },
+      { name: "REST APIs", icon: "api" },
+      { name: "Git", icon: "git" },
+    ],
   },
 
   // 1 Consolidated Freelance Track (since Feb 2023)
@@ -97,13 +124,15 @@ export const experiences: ExperienceItem[] = [
     achievements: [
       "Mentored 100+ participants across Belajarlagi and ITSTEP Academy on real-world Python and SQL projects.",
     ],
-    tags: [
-      "IT Consulting",
-      "Python & SQL",
-      "Data Automation",
-      "Custom Decks",
-      "Belajarlagi",
-      "ITSTEP Academy",
+    techStack: [
+      { name: "Python", icon: "python" },
+      { name: "SQL", icon: "postgresql" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs" },
+      { name: "Google Apps Script", icon: "appsscript" },
+      { name: "Looker Studio", icon: "looker" },
+      { name: "Tableau", icon: "tableau" },
     ],
   },
 ];

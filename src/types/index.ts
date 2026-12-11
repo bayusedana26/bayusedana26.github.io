@@ -111,6 +111,11 @@ export type Project = {
   caseStudy?: CaseStudy;
 };
 
+export type StackItem = {
+  name: string;
+  icon?: string;
+};
+
 export type ExperienceItem = {
   id: string;
   organization: string;
@@ -123,7 +128,7 @@ export type ExperienceItem = {
   summary: string;
   responsibilities: string[];
   achievements: string[];
-  tags: string[];
+  techStack: StackItem[];
 };
 
 export type Education = {

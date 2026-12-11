@@ -127,6 +127,7 @@ export const tools: ToolItem[] = [
   { name: "MySQL", icon: "mysql", group: "engineering" },
   { name: "MongoDB / NoSQL", icon: "mongodb", group: "engineering" },
   { name: "Firebase", icon: "firebase", group: "engineering" },
+  { name: "Google Apps Script", icon: "appsscript", group: "engineering" },
   { name: "Git", icon: "git", group: "engineering" },
   { name: "GitHub", icon: "github", group: "engineering" },
 

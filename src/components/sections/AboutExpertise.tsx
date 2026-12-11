@@ -1,12 +1,62 @@
+"use client";
+
 import React from "react";
+import { m, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 import { ToolsMarquee } from "@/components/ui/ToolsMarquee";
 import { ExpertiseGroup, Profile, ToolItem } from "@/types";
+import { cn } from "@/lib/utils";
 
 export interface AboutExpertiseProps {
   profile: Profile;
   groups: ExpertiseGroup[];
   tools: ToolItem[];
+}
+
+const HIGHLIGHT_EASE = [0.22, 1, 0.36, 1] as const;
+
+function HighlightedPhrase({
+  children,
+  variant,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  variant: "soft-blue" | "soft-slate" | "solid-royal";
+  delay?: number;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <span
+      className={cn(
+        "relative inline-block px-2 py-0.5 my-0.5 rounded-md align-baseline leading-[1.15]",
+        variant === "solid-royal" ? "text-white" : "text-brand-navy"
+      )}
+    >
+      <m.span
+        aria-hidden="true"
+        initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.55,
+          delay: prefersReducedMotion ? 0 : delay,
+          ease: HIGHLIGHT_EASE,
+        }}
+        style={{ transformOrigin: "left center" }}
+        className={cn(
+          "absolute inset-0 rounded-md -z-0",
+          variant === "soft-blue" &&
+            "bg-[#DCEBFF] border-b-2 border-brand-royal/80",
+          variant === "soft-slate" &&
+            "bg-[#E3ECF7] border-b-2 border-brand-navy/60",
+          variant === "solid-royal" &&
+            "bg-brand-royal shadow-sm shadow-brand-royal/25"
+        )}
+      />
+      <span className="relative z-10">{children}</span>
+    </span>
+  );
 }
 
 export function AboutExpertise({
@@ -41,26 +91,40 @@ export function AboutExpertise({
       <span id="about" className="sr-only" aria-hidden="true" />
       <span id="skills" className="sr-only" aria-hidden="true" />
       <div className="relative z-10 max-w-container mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-12 border-b border-slate-200">
-          <Reveal className="lg:col-span-7 space-y-3">
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end pb-10 sm:pb-12 border-b border-slate-200">
+          <Reveal className="lg:col-span-8 space-y-4">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-brand-royal">
               About &amp; Expertise
             </p>
             <h2
               id="about-heading"
-              className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-bold tracking-tight leading-[1.15] text-brand-navy"
+              className="font-display text-[clamp(1.7rem,3.4vw,3rem)] font-bold tracking-tight leading-[1.32] text-brand-navy"
             >
-              {about.statement}
+              I work at the intersection of{" "}
+              <HighlightedPhrase variant="soft-blue" delay={0.1}>
+                software engineering
+              </HighlightedPhrase>
+              ,{" "}
+              <HighlightedPhrase variant="soft-slate" delay={0.26}>
+                product development
+              </HighlightedPhrase>
+              , and{" "}
+              <HighlightedPhrase variant="solid-royal" delay={0.42}>
+                artificial intelligence
+              </HighlightedPhrase>
+              .
             </h2>
           </Reveal>
 
-          <Reveal delay={0.08} className="lg:col-span-5 space-y-2.5">
-            <p className="text-base font-semibold text-brand-navy leading-relaxed">
-              {about.approach}
-            </p>
-            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-              {about.summary}
-            </p>
+          <Reveal delay={0.12} className="lg:col-span-4">
+            <div className="border-l-2 border-brand-royal pl-4 space-y-2.5">
+              <p className="text-base font-semibold text-brand-navy leading-relaxed">
+                {about.approach}
+              </p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {about.summary}
+              </p>
+            </div>
           </Reveal>
         </div>
 

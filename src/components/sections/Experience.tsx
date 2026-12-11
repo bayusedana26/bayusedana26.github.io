@@ -22,6 +22,7 @@ import { CertificateModal } from "@/components/ui/CertificateModal";
 import { InstitutionalLogo } from "@/components/ui/InstitutionalLogo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { Certification, Education, ExperienceItem } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -185,20 +186,32 @@ function TimelineEntry({
             </div>
           )}
 
-          {item.tags.length > 0 && (
-            <ul
-              aria-label="Relevant skills and tools"
-              className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100"
-            >
-              {item.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+          {item.techStack.length > 0 && (
+            <div className="pt-3 border-t border-slate-100 space-y-2">
+              <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-slate-600">
+                Tech Stack Used
+              </p>
+              <ul
+                aria-label="Technology stack used in this role"
+                className="flex flex-wrap gap-1.5"
+              >
+                {item.techStack.map((tool) => (
+                  <li
+                    key={tool.name}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-medium text-brand-navy shadow-2xs"
+                  >
+                    {tool.icon && (
+                      <ToolIcon
+                        name={tool.icon}
+                        size={14}
+                        className="w-3.5 h-3.5 shrink-0"
+                      />
+                    )}
+                    <span>{tool.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </article>
       </Reveal>
@@ -659,19 +672,34 @@ export function Experience({
                       </AnimatePresence>
                     </div>
 
-                    <ul
-                      aria-label="Freelance focus areas"
-                      className="flex flex-wrap gap-1.5 pt-2 border-t border-white/15"
-                    >
-                      {freelanceRole.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="rounded border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-slate-200"
+                    {freelanceRole.techStack.length > 0 && (
+                      <div className="pt-3 border-t border-white/15 space-y-2">
+                        <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-slate-300">
+                          Tech Stack Used
+                        </p>
+                        <ul
+                          aria-label="Technology stack used in freelance practice"
+                          className="flex flex-wrap gap-1.5"
                         >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
+                          {freelanceRole.techStack.map((tool) => (
+                            <li
+                              key={tool.name}
+                              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.08] px-2.5 py-1 text-xs font-medium text-slate-100"
+                            >
+                              {tool.icon && (
+                                <ToolIcon
+                                  name={tool.icon}
+                                  size={14}
+                                  onDark
+                                  className="w-3.5 h-3.5 shrink-0"
+                                />
+                              )}
+                              <span>{tool.name}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 </div>
               </Reveal>

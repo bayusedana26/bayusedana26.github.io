@@ -100,17 +100,17 @@ export function AboutExpertise({
               id="about-heading"
               className="font-display text-[clamp(1.7rem,3.4vw,3rem)] font-bold tracking-tight leading-[1.32] text-brand-navy"
             >
-              I work at the intersection of{" "}
+              Grounded in{" "}
               <HighlightedPhrase variant="soft-blue" delay={0.1}>
                 software engineering
-              </HighlightedPhrase>
-              ,{" "}
+              </HighlightedPhrase>{" "}
+              and{" "}
               <HighlightedPhrase variant="soft-slate" delay={0.26}>
-                product development
-              </HighlightedPhrase>
-              , and{" "}
+                data analysis
+              </HighlightedPhrase>{" "}
+              fundamentals, accelerated by{" "}
               <HighlightedPhrase variant="solid-royal" delay={0.42}>
-                artificial intelligence
+                responsible AI
               </HighlightedPhrase>
               .
             </h2>

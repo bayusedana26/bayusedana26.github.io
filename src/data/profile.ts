@@ -21,11 +21,11 @@ export const profile: Profile = {
   },
   about: {
     statement:
-      "I work at the intersection of software engineering, product development, and artificial intelligence.",
+      "Grounded in software engineering and data analysis fundamentals, accelerated by responsible AI.",
     approach:
-      "Understand the problem first, pick the right technology, and ship practical solutions.",
+      "Strong fundamentals first. AI as a deliberate, responsible multiplier.",
     summary:
-      "Since 2021, I have worked across backend engineering, product support, technical consulting, and applied AI instruction at Asosiasi AI Indonesia.",
+      "I do not rely on AI as a shortcut. Since 2021, my work has been rooted in backend engineering, SQL, and data analytics, using AI thoughtfully to ship faster and solve real problems.",
     pillars: [
       {
         number: "01",

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { trackEvent } from "@/lib/analytics";
 import { GalleryItem } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -73,7 +74,19 @@ export function Gallery({ items }: GalleryProps) {
     activeItem &&
     (activeItem.height ?? 900) > (activeItem.width ?? 1200);
 
-  const openLightbox = (index: number, trigger: HTMLElement) => {
+  const openLightbox = (
+    index: number,
+    trigger: HTMLElement,
+    source: "stage" | "fullscreen_button" | "active_thumbnail"
+  ) => {
+    const item = filteredItems[index];
+    if (item) {
+      trackEvent("gallery_lightbox_open", {
+        item_id: item.id,
+        organization: item.organization ?? "Professional Activity",
+        source,
+      });
+    }
     triggerRef.current = trigger;
     setLightboxIndex(index);
   };
@@ -90,19 +103,33 @@ export function Gallery({ items }: GalleryProps) {
     });
   };
 
-  const selectMoment = (index: number) => {
+  const selectMoment = (
+    index: number,
+    method?: "thumbnail" | "prev" | "next"
+  ) => {
     setSelectedIndex(index);
     scrollThumbIntoStrip(index);
+    if (method && filteredItems[index]) {
+      const item = filteredItems[index];
+      trackEvent("gallery_select", {
+        item_id: item.id,
+        organization: item.organization ?? "Professional Activity",
+        method,
+      });
+    }
   };
 
   const stepMoment = (delta: number) => {
     if (filteredItems.length <= 1) return;
     const next =
       (safeIndex + delta + filteredItems.length) % filteredItems.length;
-    selectMoment(next);
+    selectMoment(next, delta > 0 ? "next" : "prev");
   };
 
   const scrollStripBy = (deltaPx: number) => {
+    trackEvent("gallery_strip_scroll", {
+      direction: deltaPx > 0 ? "right" : "left",
+    });
     stripRef.current?.scrollBy({
       left: deltaPx,
       behavior: prefersReducedMotion ? "auto" : "smooth",
@@ -110,6 +137,7 @@ export function Gallery({ items }: GalleryProps) {
   };
 
   const handleGroupChange = (group: GalleryGroup) => {
+    trackEvent("gallery_filter", { group });
     setActiveGroup(group);
     setSelectedIndex(0);
     setLightboxIndex(null);
@@ -208,7 +236,7 @@ export function Gallery({ items }: GalleryProps) {
                     <button
                       type="button"
                       onClick={(event) =>
-                        openLightbox(safeIndex, event.currentTarget)
+                        openLightbox(safeIndex, event.currentTarget, "stage")
                       }
                       aria-label={`Open fullscreen photo: ${activeItem.caption ?? activeItem.alt}`}
                       className="group relative block w-full h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-electric"
@@ -291,7 +319,11 @@ export function Gallery({ items }: GalleryProps) {
                     <button
                       type="button"
                       onClick={(event) =>
-                        openLightbox(safeIndex, event.currentTarget)
+                        openLightbox(
+                          safeIndex,
+                          event.currentTarget,
+                          "fullscreen_button"
+                        )
                       }
                       className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-md bg-brand-navy text-white text-sm font-medium hover:bg-brand-royal transition-colors"
                     >
@@ -367,9 +399,13 @@ export function Gallery({ items }: GalleryProps) {
                       type="button"
                       onClick={(event) => {
                         if (isSelected) {
-                          openLightbox(index, event.currentTarget);
+                          openLightbox(
+                            index,
+                            event.currentTarget,
+                            "active_thumbnail"
+                          );
                         } else {
-                          selectMoment(index);
+                          selectMoment(index, "thumbnail");
                         }
                       }}
                       aria-pressed={isSelected}

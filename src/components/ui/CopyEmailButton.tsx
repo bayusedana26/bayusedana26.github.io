@@ -2,12 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export interface CopyEmailButtonProps {
   email: string;
   tone?: "light" | "dark";
   label?: string;
+  trackingLocation?: "contact_section" | "footer";
   className?: string;
 }
 
@@ -15,6 +17,7 @@ export function CopyEmailButton({
   email,
   tone = "dark",
   label,
+  trackingLocation,
   className,
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -56,6 +59,10 @@ export function CopyEmailButton({
     }
 
     if (ok) {
+      trackEvent("copy_email", {
+        location:
+          trackingLocation ?? (tone === "dark" ? "contact_section" : "footer"),
+      });
       setCopied(true);
       if (timeoutRef.current !== null) {
         window.clearTimeout(timeoutRef.current);

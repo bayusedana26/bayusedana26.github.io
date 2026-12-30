@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { GalleryItem } from "@/types";
 
 export interface LightboxProps {
@@ -39,15 +40,25 @@ export function Lightbox({
 
   const goPrev = useCallback(() => {
     if (activeIndex === null || items.length === 0) return;
+    const nextIdx = (activeIndex - 1 + items.length) % items.length;
     setDirection(-1);
-    onNavigate((activeIndex - 1 + items.length) % items.length);
-  }, [activeIndex, items.length, onNavigate]);
+    trackEvent("gallery_lightbox_navigate", {
+      item_id: items[nextIdx].id,
+      direction: "prev",
+    });
+    onNavigate(nextIdx);
+  }, [activeIndex, items, onNavigate]);
 
   const goNext = useCallback(() => {
     if (activeIndex === null || items.length === 0) return;
+    const nextIdx = (activeIndex + 1) % items.length;
     setDirection(1);
-    onNavigate((activeIndex + 1) % items.length);
-  }, [activeIndex, items.length, onNavigate]);
+    trackEvent("gallery_lightbox_navigate", {
+      item_id: items[nextIdx].id,
+      direction: "next",
+    });
+    onNavigate(nextIdx);
+  }, [activeIndex, items, onNavigate]);
 
   // Preload adjacent gallery photos while lightbox is open for instant stepping.
   useEffect(() => {

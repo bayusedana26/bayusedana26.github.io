@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -26,6 +27,10 @@ export function BackToTop() {
   }, []);
 
   const handleClick = () => {
+    trackEvent("nav_click", {
+      item: "back_to_top",
+      location: "floating_button",
+    });
     window.scrollTo({
       top: 0,
       behavior: prefersReducedMotion ? "auto" : "smooth",

@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +14,7 @@ import {
   Lock,
 } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
+import { trackEvent } from "@/lib/analytics";
 import { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -249,6 +252,15 @@ export function ProjectCard({
             {project.caseStudy && (
               <Link
                 href={`/work/${project.id}`}
+                onClick={() =>
+                  trackEvent("project_open", {
+                    project_id: project.id,
+                    project_title: project.title,
+                    category: project.category,
+                    action: "case_study",
+                    source: "spotlight",
+                  })
+                }
                 className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-md bg-brand-navy text-white text-sm font-medium hover:bg-brand-royal transition-colors"
               >
                 <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -261,6 +273,15 @@ export function ProjectCard({
                 href={project.projectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("project_open", {
+                    project_id: project.id,
+                    project_title: project.title,
+                    category: project.category,
+                    action: "live_url",
+                    source: "spotlight",
+                  })
+                }
                 aria-label={`${project.linkLabel ?? "Open project"}: ${project.title}`}
                 className={cn(
                   "inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm font-medium transition-colors",
@@ -279,6 +300,15 @@ export function ProjectCard({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("project_open", {
+                    project_id: project.id,
+                    project_title: project.title,
+                    category: project.category,
+                    action: "github",
+                    source: "spotlight",
+                  })
+                }
                 aria-label={`View source code on GitHub: ${project.title}`}
                 className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-md border border-slate-300 text-brand-navy text-sm font-medium hover:border-brand-navy transition-colors"
               >

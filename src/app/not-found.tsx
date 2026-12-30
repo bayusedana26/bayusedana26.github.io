@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { gaDataProps } from "@/lib/analytics";
 
 export default function NotFound() {
   return (
@@ -16,6 +17,10 @@ export default function NotFound() {
       <div className="pt-2">
         <Link
           href="/"
+          {...gaDataProps("nav_click", {
+            item: "home",
+            location: "not_found_page",
+          })}
           className="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-md bg-brand-navy text-white text-sm font-medium hover:bg-brand-royal transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />

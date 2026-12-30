@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { InstitutionalLogo } from "@/components/ui/InstitutionalLogo";
 import { Marquee } from "@/components/ui/Marquee";
+import { trackEvent } from "@/lib/analytics";
 import { Partner } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -101,7 +102,9 @@ export function PartnersDock({ partners }: PartnersDockProps) {
 
     if (nextIndex !== null) {
       event.preventDefault();
-      setActiveTab(tabs[nextIndex].key);
+      const nextTab = tabs[nextIndex].key;
+      setActiveTab(nextTab);
+      trackEvent("partner_tab_select", { tab: nextTab });
       tabRefs.current[nextIndex]?.focus();
     }
   };
@@ -156,7 +159,10 @@ export function PartnersDock({ partners }: PartnersDockProps) {
                   aria-selected={isSelected}
                   aria-controls={`partner-panel-${tab.key}`}
                   tabIndex={isSelected ? 0 : -1}
-                  onClick={() => setActiveTab(tab.key)}
+                  onClick={() => {
+                    setActiveTab(tab.key);
+                    trackEvent("partner_tab_select", { tab: tab.key });
+                  }}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={cn(
                     "relative inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 rounded-md border text-xs font-medium transition-colors",

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { GoogleAnalytics } from "@/components/providers/GoogleAnalytics";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { getProfile } from "@/lib/content";
 
@@ -20,6 +21,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const SITE_URL = "https://bayusedana26.github.io";
+const GA_MEASUREMENT_ID = "G-RY1TPE0R6D";
 const PAGE_TITLE = "Bayu Sedana | Software Engineer, Product & AI Specialist";
 const PAGE_DESCRIPTION =
   "Bayu Sedana is a software engineer and AI specialist focused on building digital solutions, practical AI applications, and technology-driven products.";
@@ -136,6 +138,7 @@ export default function RootLayout({
           />
           <BackToTop />
         </MotionProvider>
+        <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
       </body>
     </html>
   );

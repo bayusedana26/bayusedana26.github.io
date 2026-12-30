@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { Certification } from "@/types";
 
 export interface CertificateModalProps {
@@ -36,13 +37,23 @@ export function CertificateModal({
 
   const goPrev = useCallback(() => {
     if (activeIndex === null || items.length === 0) return;
-    onNavigate((activeIndex - 1 + items.length) % items.length);
-  }, [activeIndex, items.length, onNavigate]);
+    const nextIdx = (activeIndex - 1 + items.length) % items.length;
+    trackEvent("certificate_navigate", {
+      cert_id: items[nextIdx].id,
+      direction: "prev",
+    });
+    onNavigate(nextIdx);
+  }, [activeIndex, items, onNavigate]);
 
   const goNext = useCallback(() => {
     if (activeIndex === null || items.length === 0) return;
-    onNavigate((activeIndex + 1) % items.length);
-  }, [activeIndex, items.length, onNavigate]);
+    const nextIdx = (activeIndex + 1) % items.length;
+    trackEvent("certificate_navigate", {
+      cert_id: items[nextIdx].id,
+      direction: "next",
+    });
+    onNavigate(nextIdx);
+  }, [activeIndex, items, onNavigate]);
 
   useEffect(() => {
     if (isOpen) {
@@ -179,6 +190,14 @@ export function CertificateModal({
                     href={current.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("certificate_verify_click", {
+                        cert_id: current.id,
+                        cert_title: current.title,
+                        issuer: current.issuer,
+                        source: "modal",
+                      })
+                    }
                     className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-md bg-brand-navy text-white text-sm font-medium hover:bg-brand-royal transition-colors"
                   >
                     <span>Verify Online</span>

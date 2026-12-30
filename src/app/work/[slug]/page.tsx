@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { gaDataProps } from "@/lib/analytics";
 import { getProjectBySlug, getProjects } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -99,6 +100,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
         <Link
           href="/#work"
+          {...gaDataProps("nav_click", {
+            item: "work",
+            location: "case_study_page",
+          })}
           className="inline-flex items-center gap-2 min-h-11 text-sm font-medium text-brand-navy hover:text-brand-royal transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -132,7 +137,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
           {project.projectUrl && (
             <div className="pt-1">
-              <Button href={project.projectUrl} variant="primary" external>
+              <Button
+                href={project.projectUrl}
+                variant="primary"
+                external
+                {...gaDataProps("project_open", {
+                  project_id: project.id,
+                  project_title: project.title,
+                  category: project.category,
+                  action: "live_url",
+                  source: "case_study_page",
+                })}
+              >
                 <span>{project.linkLabel ?? "Open project"}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </Button>
@@ -267,6 +283,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
             {nextCaseStudy && (
               <Link
                 href={`/work/${nextCaseStudy.id}`}
+                {...gaDataProps("project_open", {
+                  project_id: nextCaseStudy.id,
+                  project_title: nextCaseStudy.title,
+                  category: nextCaseStudy.category,
+                  action: "case_study",
+                  source: "next_case_study",
+                })}
                 className="group rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between gap-3 hover:border-brand-navy transition-colors"
               >
                 <span className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand-royal">
@@ -299,7 +322,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </p>
               </div>
               <div>
-                <Button href="/#contact" variant="onDark">
+                <Button
+                  href="/#contact"
+                  variant="onDark"
+                  {...gaDataProps("cta_click", {
+                    label: "case_study_start_conversation",
+                    destination: "/#contact",
+                  })}
+                >
                   Start a Conversation
                 </Button>
               </div>

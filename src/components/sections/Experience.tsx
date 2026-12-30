@@ -23,6 +23,7 @@ import { InstitutionalLogo } from "@/components/ui/InstitutionalLogo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ToolIcon } from "@/components/ui/ToolIcon";
+import { trackEvent } from "@/lib/analytics";
 import { Certification, Education, ExperienceItem } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -138,7 +139,17 @@ function TimelineEntry({
             <div>
               <button
                 type="button"
-                onClick={() => setExpanded((prev) => !prev)}
+                onClick={() =>
+                  setExpanded((prev) => {
+                    const next = !prev;
+                    trackEvent("experience_expand", {
+                      role_id: item.id,
+                      organization: item.organization,
+                      action: next ? "expand" : "collapse",
+                    });
+                    return next;
+                  })
+                }
                 aria-expanded={expanded}
                 aria-controls={`resp-${item.id}`}
                 className="inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 -ml-3 rounded-md text-xs font-semibold text-brand-navy hover:text-brand-royal hover:bg-slate-100/80 transition-colors"
@@ -228,7 +239,11 @@ function CertificateCard({
   cert: Certification;
   index: number;
   featured?: boolean;
-  onOpen: (index: number, trigger: HTMLElement) => void;
+  onOpen: (
+    index: number,
+    trigger: HTMLElement,
+    source: "card_image" | "full_scan_button"
+  ) => void;
 }) {
   return (
     <article
@@ -239,7 +254,7 @@ function CertificateCard({
     >
       <button
         type="button"
-        onClick={(event) => onOpen(index, event.currentTarget)}
+        onClick={(event) => onOpen(index, event.currentTarget, "card_image")}
         aria-label={`Inspect certificate: ${cert.title}`}
         className={cn(
           "relative block w-full bg-[#F1F5FA] border-b border-slate-200 text-left overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-royal",
@@ -304,7 +319,9 @@ function CertificateCard({
         <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
           <button
             type="button"
-            onClick={(event) => onOpen(index, event.currentTarget)}
+            onClick={(event) =>
+              onOpen(index, event.currentTarget, "full_scan_button")
+            }
             className="inline-flex items-center gap-1.5 min-h-11 text-xs font-semibold text-brand-navy hover:text-brand-royal transition-colors"
           >
             <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -316,6 +333,14 @@ function CertificateCard({
               href={cert.verifyUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("certificate_verify_click", {
+                  cert_id: cert.id,
+                  cert_title: cert.title,
+                  issuer: cert.issuer,
+                  source: "card",
+                })
+              }
               aria-label={`Open official verification for ${cert.title}`}
               className="inline-flex items-center gap-1 min-h-11 text-xs font-semibold text-brand-royal hover:text-brand-navy transition-colors"
             >
@@ -365,12 +390,26 @@ export function Experience({
 
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-  const openCert = (index: number, trigger: HTMLElement) => {
+  const openCert = (
+    index: number,
+    trigger: HTMLElement,
+    source: "card_image" | "full_scan_button"
+  ) => {
+    const cert = certifications[index];
+    if (cert) {
+      trackEvent("certificate_open", {
+        cert_id: cert.id,
+        cert_title: cert.title,
+        issuer: cert.issuer,
+        source,
+      });
+    }
     certTriggerRef.current = trigger;
     setActiveCertIndex(index);
   };
 
   const jumpToElement = (elementId: string, roleId?: string) => {
+    trackEvent("experience_console_click", { target: roleId ?? elementId });
     if (roleId) setActiveRoleId(roleId);
     const target = document.getElementById(elementId);
     if (target) {
@@ -622,7 +661,17 @@ export function Experience({
                     <div>
                       <button
                         type="button"
-                        onClick={() => setFreelanceExpanded((prev) => !prev)}
+                        onClick={() =>
+                          setFreelanceExpanded((prev) => {
+                            const next = !prev;
+                            trackEvent("experience_expand", {
+                              role_id: freelanceRole.id,
+                              organization: freelanceRole.organization,
+                              action: next ? "expand" : "collapse",
+                            });
+                            return next;
+                          })
+                        }
                         aria-expanded={freelanceExpanded}
                         aria-controls="resp-freelance"
                         className="inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 -ml-3 rounded-md text-xs font-semibold text-brand-electric hover:text-white hover:bg-white/10 transition-colors"

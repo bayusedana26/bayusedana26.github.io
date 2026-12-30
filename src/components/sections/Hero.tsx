@@ -6,6 +6,7 @@ import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { PartnersDock } from "@/components/sections/PartnersDock";
 import { Button } from "@/components/ui/Button";
+import { trackEvent } from "@/lib/analytics";
 import { Partner, Profile } from "@/types";
 
 export interface HeroProps {
@@ -157,10 +158,30 @@ export function Hero({ profile, partners }: HeroProps) {
               transition={{ duration: 0.7, ease: EASE, delay: 0.36 }}
               className="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-0.5"
             >
-              <Button href="#work" variant="primary" className="w-full sm:w-auto px-5">
+              <Button
+                href="#work"
+                variant="primary"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    label: "explore_work",
+                    destination: "#work",
+                  })
+                }
+                className="w-full sm:w-auto px-5"
+              >
                 Explore My Work
               </Button>
-              <Button href="#contact" variant="secondary" className="w-full sm:w-auto px-5">
+              <Button
+                href="#contact"
+                variant="secondary"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    label: "lets_connect",
+                    destination: "#contact",
+                  })
+                }
+                className="w-full sm:w-auto px-5"
+              >
                 Let&apos;s Connect
               </Button>
             </m.div>

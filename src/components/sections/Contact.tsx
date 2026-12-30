@@ -4,6 +4,7 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Button } from "@/components/ui/Button";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Reveal } from "@/components/ui/Reveal";
+import { gaDataProps } from "@/lib/analytics";
 import { ProfileContacts } from "@/types";
 
 export interface ContactProps {
@@ -11,7 +12,12 @@ export interface ContactProps {
 }
 
 export function Contact({ contacts }: ContactProps) {
-  const channels = [
+  const channels: {
+    name: string;
+    handle: string;
+    href: string;
+    icon: "linkedin" | "github" | "medium";
+  }[] = [
     {
       name: "LinkedIn",
       handle: "/in/bayusedana",
@@ -83,6 +89,10 @@ export function Contact({ contacts }: ContactProps) {
               href={contacts.whatsapp}
               variant="onDark"
               external
+              {...gaDataProps("contact_click", {
+                channel: "whatsapp",
+                location: "contact_section",
+              })}
               className="w-full sm:w-auto px-6"
             >
               <BrandIcon name="whatsapp" size={18} className="w-[18px] h-[18px]" />
@@ -92,6 +102,10 @@ export function Contact({ contacts }: ContactProps) {
             <Button
               href={`mailto:${contacts.email}`}
               variant="ghostOnDark"
+              {...gaDataProps("contact_click", {
+                channel: "email",
+                location: "contact_section",
+              })}
               className="w-full sm:w-auto px-6"
             >
               <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -101,6 +115,7 @@ export function Contact({ contacts }: ContactProps) {
             <CopyEmailButton
               email={contacts.email}
               tone="dark"
+              trackingLocation="contact_section"
               className="w-full sm:w-auto"
             />
           </div>
@@ -121,6 +136,10 @@ export function Contact({ contacts }: ContactProps) {
                 href={channel.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                {...gaDataProps("contact_click", {
+                  channel: channel.icon,
+                  location: "contact_section",
+                })}
                 className="inline-flex items-center gap-2.5 min-h-11 text-sm font-medium text-slate-200 hover:text-white transition-colors"
               >
                 <BrandIcon

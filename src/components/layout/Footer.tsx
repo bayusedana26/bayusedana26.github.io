@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUp, Mail } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { gaDataProps } from "@/lib/analytics";
 import { ProfileContacts } from "@/types";
 
 export interface FooterProps {
@@ -27,40 +28,52 @@ export function Footer({
 }: FooterProps) {
   const year = new Date().getFullYear();
 
-  const socialLinks = [
+  const socialLinks: {
+    href: string;
+    label: string;
+    channel: "whatsapp" | "email" | "linkedin" | "github" | "medium" | "tableau";
+    external: boolean;
+    icon: React.ReactNode;
+  }[] = [
     {
       href: contacts.whatsapp,
       label: "WhatsApp",
+      channel: "whatsapp",
       external: true,
       icon: <BrandIcon name="whatsapp" size={18} className="w-[18px] h-[18px]" />,
     },
     {
       href: `mailto:${contacts.email}`,
       label: `Email ${contacts.email}`,
+      channel: "email",
       external: false,
       icon: <Mail className="w-[18px] h-[18px] text-brand-navy" aria-hidden="true" />,
     },
     {
       href: contacts.linkedin,
       label: "LinkedIn",
+      channel: "linkedin",
       external: true,
       icon: <BrandIcon name="linkedin" size={18} className="w-[18px] h-[18px]" />,
     },
     {
       href: contacts.github,
       label: "GitHub",
+      channel: "github",
       external: true,
       icon: <BrandIcon name="github" size={18} className="w-[18px] h-[18px] text-brand-navy" />,
     },
     {
       href: contacts.medium,
       label: "Medium",
+      channel: "medium",
       external: true,
       icon: <BrandIcon name="medium" size={18} className="w-[18px] h-[18px] text-brand-navy" />,
     },
     {
       href: contacts.tableau,
       label: "Tableau Public",
+      channel: "tableau",
       external: true,
       icon: <BrandIcon name="tableau" size={18} className="w-[18px] h-[18px]" />,
     },
@@ -96,6 +109,7 @@ export function Footer({
               email={contacts.email}
               tone="light"
               label={contacts.email}
+              trackingLocation="footer"
               className="text-xs sm:text-sm"
             />
             {socialLinks.map((item) => (
@@ -106,6 +120,10 @@ export function Footer({
                 rel={item.external ? "noopener noreferrer" : undefined}
                 aria-label={item.label}
                 title={item.label}
+                {...gaDataProps("contact_click", {
+                  channel: item.channel,
+                  location: "footer",
+                })}
                 className="inline-flex items-center justify-center w-11 h-11 rounded-md border border-slate-200 bg-brand-paper hover:border-brand-navy hover:bg-white transition-colors"
               >
                 {item.icon}
@@ -118,6 +136,10 @@ export function Footer({
           <p>&copy; {year} {name} · Develop with Bayu. All rights reserved.</p>
           <a
             href="/#home"
+            {...gaDataProps("nav_click", {
+              item: "back_to_top",
+              location: "footer",
+            })}
             className="inline-flex items-center gap-1.5 min-h-11 font-medium text-brand-navy hover:text-brand-royal transition-colors self-start sm:self-auto"
           >
             <span>Back to top</span>

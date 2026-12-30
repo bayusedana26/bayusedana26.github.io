@@ -12,6 +12,7 @@ import {
 } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -128,6 +129,12 @@ export function Navbar() {
       <div className="max-w-container mx-auto h-full px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
         <a
           href="/#home"
+          onClick={() =>
+            trackEvent("nav_click", {
+              item: "logo",
+              location: "navbar_desktop",
+            })
+          }
           aria-label="Bayu Sedana, Develop with Bayu home"
           className="group inline-flex items-center gap-2.5 min-h-11"
         >
@@ -159,6 +166,12 @@ export function Navbar() {
               <a
                 key={link.id}
                 href={`/#${link.id}`}
+                onClick={() =>
+                  trackEvent("nav_click", {
+                    item: link.id,
+                    location: "navbar_desktop",
+                  })
+                }
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
                   "relative py-2 text-sm font-medium transition-colors",
@@ -189,6 +202,12 @@ export function Navbar() {
           <Button
             href="/#contact"
             variant="primary"
+            onClick={() =>
+              trackEvent("cta_click", {
+                label: "nav_contact",
+                destination: "/#contact",
+              })
+            }
             aria-current={
               pathname === "/" && activeId === "contact" ? "true" : undefined
             }
@@ -201,7 +220,15 @@ export function Navbar() {
         <button
           ref={toggleButtonRef}
           type="button"
-          onClick={() => setMobileOpen((open) => !open)}
+          onClick={() =>
+            setMobileOpen((open) => {
+              const next = !open;
+              trackEvent("mobile_menu_toggle", {
+                action: next ? "open" : "close",
+              });
+              return next;
+            })
+          }
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-panel"
           className="lg:hidden inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-3 rounded-md border border-slate-300 bg-white text-brand-navy text-sm font-medium hover:border-brand-navy transition-colors"
@@ -249,7 +276,13 @@ export function Navbar() {
                     key={link.id}
                     ref={index === 0 ? firstMobileLinkRef : undefined}
                     href={`/#${link.id}`}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                      trackEvent("nav_click", {
+                        item: link.id,
+                        location: "navbar_mobile",
+                      });
+                      setMobileOpen(false);
+                    }}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
                       "flex items-center justify-between min-h-11 px-3 rounded-md text-base font-medium transition-colors",
@@ -272,7 +305,13 @@ export function Navbar() {
                 <Button
                   href="/#contact"
                   variant="primary"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => {
+                    trackEvent("cta_click", {
+                      label: "mobile_nav_contact",
+                      destination: "/#contact",
+                    });
+                    setMobileOpen(false);
+                  }}
                   className="w-full"
                 >
                   Contact

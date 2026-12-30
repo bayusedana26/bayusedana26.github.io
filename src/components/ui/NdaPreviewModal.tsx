@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { Lock, MessageSquare, X } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { Project } from "@/types";
 
 export interface NdaPreviewModalProps {
@@ -175,7 +176,13 @@ export function NdaPreviewModal({
                 <div className="flex items-center gap-2.5 shrink-0">
                   <a
                     href="#contact"
-                    onClick={onClose}
+                    onClick={() => {
+                      trackEvent("cta_click", {
+                        label: "nda_discuss_scope",
+                        destination: "#contact",
+                      });
+                      onClose();
+                    }}
                     className="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-md bg-brand-navy text-white text-sm font-medium hover:bg-brand-royal transition-colors"
                   >
                     <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />

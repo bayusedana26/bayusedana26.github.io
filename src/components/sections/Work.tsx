@@ -8,6 +8,7 @@ import { NdaPreviewModal } from "@/components/ui/NdaPreviewModal";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { trackEvent } from "@/lib/analytics";
 import { Project, ProjectCategory } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -73,18 +74,32 @@ export function Work({ projects }: WorkProps) {
     activeIndex >= 0 ? filteredProjects[activeIndex] : undefined;
 
   const openNdaModal = (project: Project, trigger: HTMLElement) => {
+    trackEvent("project_open", {
+      project_id: project.id,
+      project_title: project.title,
+      category: project.category,
+      action: "nda_preview",
+      source: "spotlight",
+    });
     ndaTriggerRef.current = trigger;
     setNdaProject(project);
   };
 
   const resetFilters = () => {
+    trackEvent("project_filter", { filter_type: "reset", value: "all" });
     setActiveCategory("All");
     setAccessFilter("all");
     if (projects[0]) setSelectedId(projects[0].id);
   };
 
-  const selectFromShelf = (projectId: string) => {
-    setSelectedId(projectId);
+  const selectFromShelf = (project: Project) => {
+    setSelectedId(project.id);
+    trackEvent("project_select", {
+      project_id: project.id,
+      project_title: project.title,
+      access: project.confidential ? "nda" : "public",
+      method: "shelf",
+    });
     if (stageRef.current) {
       const rect = stageRef.current.getBoundingClientRect();
       if (rect.top < 72 || rect.top > window.innerHeight * 0.55) {
@@ -100,13 +115,27 @@ export function Work({ projects }: WorkProps) {
     if (filteredProjects.length <= 1) return;
     const prevIdx =
       (activeIndex - 1 + filteredProjects.length) % filteredProjects.length;
-    setSelectedId(filteredProjects[prevIdx].id);
+    const nextProject = filteredProjects[prevIdx];
+    setSelectedId(nextProject.id);
+    trackEvent("project_select", {
+      project_id: nextProject.id,
+      project_title: nextProject.title,
+      access: nextProject.confidential ? "nda" : "public",
+      method: "prev",
+    });
   };
 
   const handleNext = () => {
     if (filteredProjects.length <= 1) return;
     const nextIdx = (activeIndex + 1) % filteredProjects.length;
-    setSelectedId(filteredProjects[nextIdx].id);
+    const nextProject = filteredProjects[nextIdx];
+    setSelectedId(nextProject.id);
+    trackEvent("project_select", {
+      project_id: nextProject.id,
+      project_title: nextProject.title,
+      access: nextProject.confidential ? "nda" : "public",
+      method: "next",
+    });
   };
 
   return (
@@ -175,7 +204,13 @@ export function Work({ projects }: WorkProps) {
                   type="button"
                   aria-pressed={isSelected}
                   aria-label={`Filter by ${category} (${count})`}
-                  onClick={() => setActiveCategory(category)}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    trackEvent("project_filter", {
+                      filter_type: "category",
+                      value: category,
+                    });
+                  }}
                   className={cn(
                     "relative inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 rounded-md border text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors",
                     isSelected
@@ -229,7 +264,13 @@ export function Work({ projects }: WorkProps) {
                   key={opt.key}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setAccessFilter(opt.key)}
+                  onClick={() => {
+                    setAccessFilter(opt.key);
+                    trackEvent("project_filter", {
+                      filter_type: "access",
+                      value: opt.key,
+                    });
+                  }}
                   className={cn(
                     "inline-flex items-center gap-1.5 min-h-11 px-3 py-1.5 rounded text-xs font-medium whitespace-nowrap transition-colors",
                     isSelected
@@ -301,7 +342,7 @@ export function Work({ projects }: WorkProps) {
                       <li key={project.id} className="h-full">
                         <button
                           type="button"
-                          onClick={() => selectFromShelf(project.id)}
+                          onClick={() => selectFromShelf(project)}
                           aria-pressed={isSelected}
                           aria-label={`Spotlight ${project.title}`}
                           className={cn(
